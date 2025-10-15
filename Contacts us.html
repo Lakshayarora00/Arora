@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Student Life Hack Portal</title>
+  <style>
+    /* ======== Reset & Base ======== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e90ff, #00bfa5);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      color: #fff;
+    }
+
+    /* ======== Container ======== */
+    .contact-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 950px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* ======== Left Section ======== */
+    .contact-info {
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+    }
+
+    /* 👇 Profile Image */
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #00bfa5;
+      box-shadow: 0 4px 15px rgba(0, 191, 165, 0.5);
+      margin-bottom: 20px;
+      transition: transform 0.4s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.08);
+    }
+
+    .contact-info h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0;
+    }
+
+    .info-item i {
+      font-size: 1.4rem;
+      color: #ffd700;
+    }
+
+    /* ======== Right Section ======== */
+    .contact-form {
+      background: #fff;
+      color: #333;
+      padding: 40px;
+    }
+
+    .contact-form h2 {
+      color: #00bfa5;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input,
+    textarea {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 1rem;
+      transition: 0.3s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #00bfa5;
+      outline: none;
+      box-shadow: 0 0 8px rgba(0, 191, 165, 0.5);
+    }
+
+    button {
+      background: linear-gradient(135deg, #00bfa5, #1e90ff);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #1e90ff, #00bfa5);
+    }
+
+    /* ======== Success Popup ======== */
+    .success-message {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #00bfa5;
+      color: #fff;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.4s ease;
+    }
+
+    .success-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ======== Animation ======== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ======== Responsive ======== */
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .contact-info, .contact-form {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-container">
+    <!-- Left Section -->
+    <div class="contact-info">
+      <img
+        src="image.jpg.png"
+        alt="Student Profile"
+        class="profile-img"
+      />
+
+      <h2>Get in Touch</h2>
+      <p>
+        Have ideas or need help with your study hacks?  
+        Let’s collaborate and make student life easier together!
+      </p>
+
+      <div class="info-item"><i>📍</i><span>Poornima University, Jaipur, India</span></div>
+      <div class="info-item"><i>📧</i><span>support@studentlifehack.com</span></div>
+      <div class="info-item"><i>Enrolment number</i>- 2024/19781<span></span></div>
+      <div class="info-item"><i>📞</i><span>+91 98765 43210</span></div>
+      <div class="info-item"><i>🌐</i><span>@studentlifehackportal</span></div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <input type="text" placeholder="Subject" required />
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-message" id="successMessage">
+    ✅ Message Sent Successfully! Thank you for contacting us.
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const successMsg = document.getElementById("successMessage");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      successMsg.classList.add("show");
+      setTimeout(() => successMsg.classList.remove("show"), 3000);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

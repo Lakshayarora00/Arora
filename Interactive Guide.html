@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life Hacks & Tips</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --text-lighter: #9ca3af;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border-radius: 50px;
+            border: 2px solid var(--border-color);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--bg-white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-white);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .hacks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .hack-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .hack-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hack-card.expanded {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hack-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .hack-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .hack-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .hack-summary {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .hack-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .hack-card.expanded .hack-details {
+            max-height: 500px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hack-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .tried-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .tried-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .tried-checkbox.checked {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+
+        .tried-label {
+            font-weight: 600;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .tried-toggle.active .tried-label {
+            color: var(--secondary-color);
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-lighter);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .favorite-btn:hover {
+            color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        .favorite-btn.favorited {
+            color: var(--accent-color);
+        }
+
+        .stats-container {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .stats-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .tried-count .stat-value {
+            color: var(--secondary-color);
+        }
+
+        .favorites-count .stat-value {
+            color: var(--accent-color);
+        }
+
+        .completed-count .stat-value {
+            color: var(--primary-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--text-lighter);
+            margin-bottom: 20px;
+        }
+
+        .empty-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .empty-message {
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Animation for cards appearing on scroll */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hack-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .hack-card:nth-child(1) { animation-delay: 0.1s; }
+        .hack-card:nth-child(2) { animation-delay: 0.2s; }
+        .hack-card:nth-child(3) { animation-delay: 0.3s; }
+        .hack-card:nth-child(4) { animation-delay: 0.4s; }
+        .hack-card:nth-child(5) { animation-delay: 0.5s; }
+        .hack-card:nth-child(6) { animation-delay: 0.6s; }
+        .hack-card:nth-child(7) { animation-delay: 0.7s; }
+        .hack-card:nth-child(8) { animation-delay: 0.8s; }
+        .hack-card:nth-child(9) { animation-delay: 0.9s; }
+        .hack-card:nth-child(10) { animation-delay: 1s; }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hacks-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-container {
+                max-width: 100%;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hack-card {
+                padding: 20px;
+            }
+            
+            .hack-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>10 Study Hacks That Actually Work</h1>
+            <h2>Student Life Hacks & Tips</h2>
+            <p>Discover evidence-based techniques to maximize your study efficiency and retention.</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search study hacks...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Hacks</button>
+                <button class="filter-btn" data-filter="tried">Tried</button>
+                <button class="filter-btn" data-filter="favorites">Favorites</button>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <h3 class="stats-title">Your Progress</h3>
+            <div class="stats-grid">
+                <div class="stat-card tried-count">
+                    <div class="stat-value" id="triedCount">0</div>
+                    <div class="stat-label">Hacks Tried</div>
+                </div>
+                <div class="stat-card favorites-count">
+                    <div class="stat-value" id="favoritesCount">0</div>
+                    <div class="stat-label">Favorites</div>
+                </div>
+                <div class="stat-card completed-count">
+                    <div class="stat-value" id="completedCount">0%</div>
+                    <div class="stat-label">Completion</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hacks-grid" id="hacksGrid">
+            <!-- Hacks will be populated by JavaScript -->
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+            <i class="fas fa-search empty-icon"></i>
+            <h3 class="empty-title">No hacks found</h3>
+            <p class="empty-message">Try adjusting your search or filter to find what you're looking for.</p>
+            <button class="filter-btn active" data-filter="all">Show All Hacks</button>
+        </div>
+
+        <footer class="footer">
+            <p>Student Life Hacks & Tips • Designed to help you study smarter, not harder</p>
+        </footer>
+    </div>
+
+    <script>
+        // Study hacks data
+        const studyHacks = [
+            {
+                id: 1,
+                title: "The Pomodoro Technique",
+                summary: "Break your study time into focused intervals with short breaks.",
+                details: "Study for 25 minutes, then take a 5-minute break. After four cycles, take a longer 15-30 minute break. This method helps maintain focus and prevents burnout by giving your brain regular rest periods.",
+                icon: "fa-hourglass-half",
+                category: "focus"
+            },
+            {
+                id: 2,
+                title: "Spaced Repetition",
+                summary: "Review material at increasing intervals to improve long-term retention.",
+                details: "Instead of cramming, review information after 1 day, 3 days, 1 week, 2 weeks, etc. This leverages the psychological spacing effect and helps move knowledge from short-term to long-term memory.",
+                icon: "fa-brain",
+                category: "memory"
+            },
+            {
+                id: 3,
+                title: "Active Recall",
+                summary: "Test yourself instead of passively rereading material.",
+                details: "Close your book and try to recall what you've learned. Use flashcards, practice tests, or teach the material to someone else. Active retrieval strengthens neural pathways more effectively than passive review.",
+                icon: "fa-lightbulb",
+                category: "memory"
+            },
+            {
+                id: 4,
+                title: "The Feynman Technique",
+                summary: "Explain concepts in simple terms to identify knowledge gaps.",
+                details: "Choose a concept and explain it as if teaching it to a complete beginner. Identify areas where your explanation becomes complicated - these are your knowledge gaps. Simplify and clarify until you can explain it simply.",
+                icon: "fa-chalkboard-teacher",
+                category: "understanding"
+            },
+            {
+                id: 5,
+                title: "Interleaved Practice",
+                summary: "Mix different subjects or topics during a study session.",
+                details: "Instead of blocking similar topics together (AAA BBB CCC), mix them up (ABC ABC ABC). This improves your ability to discriminate between concepts and enhances long-term retention.",
+                icon: "fa-random",
+                category: "retention"
+            },
+            {
+                id: 6,
+                title: "Mind Mapping",
+                summary: "Create visual diagrams to organize and connect ideas.",
+                details: "Start with a central concept and branch out with related ideas, using colors, images, and connections. This visual approach helps you see relationships between concepts and improves recall through spatial memory.",
+                icon: "fa-sitemap",
+                category: "organization"
+            },
+            {
+                id: 7,
+                title: "The 80/20 Rule (Pareto Principle)",
+                summary: "Focus on the 20% of material that will yield 80% of results.",
+                details: "Identify the most important concepts, formulas, or topics that appear frequently in exams or are foundational to understanding the subject. Prioritize these in your study sessions for maximum efficiency.",
+                icon: "fa-chart-pie",
+                category: "efficiency"
+            },
+            {
+                id: 8,
+                title: "Study Before Sleep",
+                summary: "Review material right before going to bed.",
+                details: "The brain consolidates memories during sleep. Studying difficult material right before sleeping can enhance retention and improve recall the next day. Just avoid screens that can disrupt sleep quality.",
+                icon: "fa-moon",
+                category: "memory"
+            },
+            {
+                id: 9,
+                title: "Change Your Study Environment",
+                summary: "Study in different locations to create multiple memory cues.",
+                details: "The context in which you learn becomes part of the memory. By studying in different environments, you create multiple retrieval cues, making it easier to recall information in various settings (like exam rooms).",
+                icon: "fa-exchange-alt",
+                category: "memory"
+            },
+            {
+                id: 10,
+                title: "The Cornell Note-Taking System",
+                summary: "Organize notes for effective review and self-testing.",
+                details: "Divide your paper into three sections: main notes (right), cues/questions (left), and summary (bottom). This format encourages active engagement during lectures and creates built-in review materials.",
+                icon: "fa-sticky-note",
+                category: "organization"
+            }
+        ];
+
+        // DOM Elements
+        const hacksGrid = document.getElementById('hacksGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const emptyState = document.getElementById('emptyState');
+        const triedCount = document.getElementById('triedCount');
+        const favoritesCount = document.getElementById('favoritesCount');
+        const completedCount = document.getElementById('completedCount');
+
+        // User state
+        let userData = {
+            triedHacks: [],
+            favoriteHacks: []
+        };
+
+        // Initialize the page
+        function initPage() {
+            // Load user data from localStorage
+            loadUserData();
+            
+            // Render all hacks
+            renderHacks(studyHacks);
+            
+            // Update stats
+            updateStats();
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        // Load user data from localStorage
+        function loadUserData() {
+            const savedData = localStorage.getItem('studyHacksUserData');
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            }
+        }
+
+        // Save user data to localStorage
+        function saveUserData() {
+            localStorage.setItem('studyHacksUserData', JSON.stringify(userData));
+        }
+
+        // Render hacks to the grid
+        function renderHacks(hacks) {
+            hacksGrid.innerHTML = '';
+            
+            if (hacks.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            
+            hacks.forEach(hack => {
+                const isTried = userData.triedHacks.includes(hack.id);
+                const isFavorite = userData.favoriteHacks.includes(hack.id);
+                
+                const hackCard = document.createElement('div');
+                hackCard.className = 'hack-card';
+                hackCard.dataset.hackId = hack.id;
+                hackCard.dataset.category = hack.category;
+                
+                hackCard.innerHTML = `
+                    <div class="hack-number">${hack.id}</div>
+                    <div class="hack-icon">
+                        <i class="fas ${hack.icon}"></i>
+                    </div>
+                    <h3 class="hack-title">${hack.title}</h3>
+                    <p class="hack-summary">${hack.summary}</p>
+                    <div class="hack-details">
+                        <p>${hack.details}</p>
+                    </div>
+                    <div class="hack-actions">
+                        <div class="tried-toggle ${isTried ? 'active' : ''}" data-hack-id="${hack.id}">
+                            <div class="tried-checkbox ${isTried ? 'checked' : ''}">
+                                ${isTried ? '<i class="fas fa-check"></i>' : ''}
+                            </div>
+                            <span class="tried-label">${isTried ? 'Tried' : 'Mark as Tried'}</span>
+                        </div>
+                        <button class="favorite-btn ${isFavorite ? 'favorited' : ''}" data-hack-id="${hack.id}">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                `;
+                
+                hacksGrid.appendChild(hackCard);
+            });
+            
+            // Add event listeners to the new cards
+            addCardEventListeners();
+        }
+
+        // Add event listeners to hack cards
+        function addCardEventListeners() {
+            // Card click to expand/collapse
+            document.querySelectorAll('.hack-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    // Don't trigger if clicking on actions
+                    if (!e.target.closest('.hack-actions')) {
+                        card.classList.toggle('expanded');
+                    }
+                });
+            });
+            
+            // Tried toggle
+            document.querySelectorAll('.tried-toggle').forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const hackId = parseInt(toggle.dataset.hackId);
+                    toggleTriedStatus(hackId, toggle);
+                });
+            });
+            
+            // Favorite button
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const hackId = parseInt(btn.dataset.hackId);
+                    toggleFavoriteStatus(hackId, btn);
+                });
+            });
+        }
+
+        // Toggle tried status for a hack
+        function toggleTriedStatus(hackId, toggleElement) {
+            const index = userData.triedHacks.indexOf(hackId);
+            const checkbox = toggleElement.querySelector('.tried-checkbox');
+            const label = toggleElement.querySelector('.tried-label');
+            
+            if (index === -1) {
+                // Mark as tried
+                userData.triedHacks.push(hackId);
+                toggleElement.classList.add('active');
+                checkbox.classList.add('checked');
+                checkbox.innerHTML = '<i class="fas fa-check"></i>';
+                label.textContent = 'Tried';
+            } else {
+                // Remove from tried
+                userData.triedHacks.splice(index, 1);
+                toggleElement.classList.remove('active');
+                checkbox.classList.remove('checked');
+                checkbox.innerHTML = '';
+                label.textContent = 'Mark as Tried';
+            }
+            
+            // Save and update stats
+            saveUserData();
+            updateStats();
+        }
+
+        // Toggle favorite status for a hack
+        function toggleFavoriteStatus(hackId, buttonElement) {
+            const index = userData.favoriteHacks.indexOf(hackId);
+            
+            if (index === -1) {
+                // Add to favorites
+                userData.favoriteHacks.push(hackId);
+                buttonElement.classList.add('favorited');
+            } else {
+                // Remove from favorites
+                userData.favoriteHacks.splice(index, 1);
+                buttonElement.classList.remove('favorited');
+            }
+            
+            // Save and update stats
+            saveUserData();
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalHacks = studyHacks.length;
+            const triedCountValue = userData.triedHacks.length;
+            const favoritesCountValue = userData.favoriteHacks.length;
+            const completionPercentage = Math.round((triedCountValue / totalHacks) * 100);
+            
+            triedCount.textContent = triedCountValue;
+            favoritesCount.textContent = favoritesCountValue;
+            completedCount.textContent = `${completionPercentage}%`;
+        }
+
+        // Filter hacks based on search and filter criteria
+        function filterHacks() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            
+            let filteredHacks = studyHacks.filter(hack => {
+                // Search filter
+                const matchesSearch = hack.title.toLowerCase().includes(searchTerm) || 
+                                    hack.summary.toLowerCase().includes(searchTerm) ||
+                                    hack.details.toLowerCase().includes(searchTerm);
+                
+                if (!matchesSearch) return false;
+                
+                // Additional filters
+                if (activeFilter === 'tried') {
+                    return userData.triedHacks.includes(hack.id);
+                } else if (activeFilter === 'favorites') {
+                    return userData.favoriteHacks.includes(hack.id);
+                }
+                
+                return true;
+            });
+            
+            renderHacks(filteredHacks);
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Search input
+            searchInput.addEventListener('input', filterHacks);
+            
+            // Filter buttons
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    filterHacks();
+                });
+            });
+            
+            // Reset filters when clicking empty state button
+            emptyState.querySelector('.filter-btn').addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+                searchInput.value = '';
+                filterHacks();
+            });
+        }
+
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

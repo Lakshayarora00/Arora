@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorm Life - Maximizing Small Dorm Spaces</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5d8aa8;
+            --primary-light: #7fa8c3;
+            --primary-dark: #3b6978;
+            --secondary-color: #88b04b;
+            --accent-color: #f4a261;
+            --text-dark: #2a2d34;
+            --text-light: #5a5d64;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #7fa8c3;
+            --primary-light: #9bbdd3;
+            --primary-dark: #5d8aa8;
+            --secondary-color: #9bc259;
+            --accent-color: #f6b078;
+            --text-dark: #f1f3f5;
+            --text-light: #b0b3b8;
+            --bg-light: #1a1d23;
+            --bg-white: #2a2d34;
+            --border-color: #3a3d44;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1758&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-tagline {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .header-description {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .btn-primary:hover {
+            background-color: #7aa03e;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--text-dark);
+        }
+
+        /* Motivational Quote */
+        .motivational-quote {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        /* Dorm Layout Planner */
+        .planner-section {
+            background-color: var(--bg-white);
+        }
+
+        .planner-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .planner-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .planner-area {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .planner-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dorm-room {
+            background-color: #e8f4f8;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            min-height: 500px;
+            position: relative;
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--border-color);
+        }
+
+        .dorm-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 15px;
+            height: 100%;
+        }
+
+        .grid-cell {
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .grid-cell:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .furniture-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .furniture-item {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: grab;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .furniture-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .furniture-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .furniture-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .furniture-details p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background-color: var(--bg-light);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tip-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .tip-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tip-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .tip-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .tip-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Budget Planner */
+        .budget-section {
+            background-color: var(--bg-white);
+        }
+
+        .budget-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .budget-summary {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .budget-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .budget-stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .budget-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .budget-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .budget-message {
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .budget-form {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(93, 138, 168, 0.2);
+        }
+
+        .budget-items {
+            margin-top: 30px;
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .item-name {
+            font-weight: 500;
+        }
+
+        .item-cost {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .item-remove {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .item-remove:hover {
+            color: #e76f51;
+            transform: scale(1.1);
+        }
+
+        .budget-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-light);
+            transform: translateY(-2px);
+        }
+
+        /* Before/After Slider */
+        .slider-section {
+            background-color: var(--bg-light);
+        }
+
+        .slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .slider {
+            position: relative;
+            height: 400px;
+        }
+
+        .slider-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slider-before {
+            background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1758&q=80');
+            width: 50%;
+            z-index: 2;
+            border-right: 3px solid white;
+        }
+
+        .slider-after {
+            background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1758&q=80');
+            width: 100%;
+        }
+
+        .slider-handle {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: white;
+            cursor: ew-resize;
+            z-index: 3;
+            transform: translateX(-50%);
+        }
+
+        .slider-handle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .slider-handle::after {
+            content: '↔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .slider-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--bg-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-white);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .header-description {
+                font-size: 1rem;
+            }
+            
+            .planner-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .budget-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .budget-controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slider {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="category-tagline">Student Life Hacks & Tips</div>
+                <h1>Dorm Life</h1>
+                <h2>Maximizing Small Dorm Spaces</h2>
+                <p class="header-description">Creative solutions to transform your small dorm room into an organized, functional living area.</p>
+                <a href="#tips" class="btn btn-primary">
+                    <i class="fas fa-lightbulb"></i> Explore Ideas
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Motivational Quote -->
+    <section>
+        <div class="container">
+            <div class="motivational-quote" id="motivationalQuote">
+                "Less clutter, less stress!"
+            </div>
+        </div>
+    </section>
+
+    <!-- Dorm Layout Planner -->
+    <section class="planner-section">
+        <div class="container">
+            <h2 class="section-title">Dorm Layout Planner</h2>
+            <div class="planner-container">
+                <div class="planner-controls">
+                    <h3>Design Your Perfect Dorm Layout</h3>
+                    <button class="btn btn-outline" id="resetLayout">
+                        <i class="fas fa-redo"></i> Reset Layout
+                    </button>
+                </div>
+                <div class="planner-area">
+                    <div class="dorm-room" id="dormRoom">
+                        <div class="dorm-grid" id="dormGrid">
+                            <!-- Grid cells will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="furniture-items" id="furnitureItems">
+                        <!-- Furniture items will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space-Saving Tips -->
+    <section class="tips-section" id="tips">
+        <div class="container">
+            <h2 class="section-title">Space-Saving Tips</h2>
+            <div class="tips-grid" id="tipsGrid">
+                <!-- Tips will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget Planner -->
+    <section class="budget-section">
+        <div class="container">
+            <h2 class="section-title">Dorm Budget Planner</h2>
+            <div class="budget-container">
+                <div class="budget-summary">
+                    <div class="budget-stats">
+                        <div class="budget-stat">
+                            <div class="stat-value" id="totalSpent">₹0</div>
+                            <div class="stat-label">Total Spent</div>
+                        </div>
+                        <div class="budget-stat">
+                            <div class="stat-value" id="budgetLimit">₹5000</div>
+                            <div class="stat-label">Budget Limit</div>
+                        </div>
+                        <div class="budget-stat">
+                            <div class="stat-value" id="remainingBudget">₹5000</div>
+                            <div class="stat-label">Remaining</div>
+                        </div>
+                    </div>
+                    <div class="budget-bar">
+                        <div class="budget-fill" id="budgetFill"></div>
+                    </div>
+                    <div class="budget-message" id="budgetMessage">Add items to start tracking your budget</div>
+                </div>
+                <div class="budget-form">
+                    <div class="form-group">
+                        <label for="itemName">Item Name</label>
+                        <input type="text" id="itemName" placeholder="e.g., Bed risers, Storage bins">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCost">Cost (₹)</label>
+                        <input type="number" id="itemCost" placeholder="e.g., 500">
+                    </div>
+                    <div class="budget-controls">
+                        <button class="btn btn-secondary" id="addItem">
+                            <i class="fas fa-plus"></i> Add Item
+                        </button>
+                        <button class="btn btn-outline" id="clearAll">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                    <div class="budget-items" id="budgetItems">
+                        <!-- Budget items will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Slider -->
+    <section class="slider-section">
+        <div class="container">
+            <h2 class="section-title">Before & After</h2>
+            <div class="slider-container">
+                <div class="slider" id="slider">
+                    <div class="slider-image slider-before" id="sliderBefore"></div>
+                    <div class="slider-image slider-after" id="sliderAfter"></div>
+                    <div class="slider-handle" id="sliderHandle"></div>
+                </div>
+                <div class="slider-labels">
+                    <div class="slider-label">Before</div>
+                    <div class="slider-label">After</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Dorm Life - Maximizing Small Dorm Spaces | Student Life Hacks & Tips</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const motivationalQuote = document.getElementById('motivationalQuote');
+        const dormGrid = document.getElementById('dormGrid');
+        const furnitureItems = document.getElementById('furnitureItems');
+        const resetLayoutBtn = document.getElementById('resetLayout');
+        const tipsGrid = document.getElementById('tipsGrid');
+        const totalSpent = document.getElementById('totalSpent');
+        const budgetLimit = document.getElementById('budgetLimit');
+        const remainingBudget = document.getElementById('remainingBudget');
+        const budgetFill = document.getElementById('budgetFill');
+        const budgetMessage = document.getElementById('budgetMessage');
+        const itemNameInput = document.getElementById('itemName');
+        const itemCostInput = document.getElementById('itemCost');
+        const addItemBtn = document.getElementById('addItem');
+        const clearAllBtn = document.getElementById('clearAll');
+        const budgetItems = document.getElementById('budgetItems');
+        const slider = document.getElementById('slider');
+        const sliderBefore = document.getElementById('sliderBefore');
+        const sliderHandle = document.getElementById('sliderHandle');
+
+        // Motivational quotes
+        const quotes = [
+            "Less clutter, less stress!",
+            "A tidy space equals a tidy mind.",
+            "Small changes make a big difference.",
+            "Organization is the key to productivity.",
+            "Your environment shapes your mindset.",
+            "Create a space that inspires you."
+        ];
+
+        // Furniture items
+        const furnitureData = [
+            { id: 'bed', name: 'Bed', icon: 'fas fa-bed', description: 'Twin XL size' },
+            { id: 'desk', name: 'Desk', icon: 'fas fa-desktop', description: 'Study area' },
+            { id: 'chair', name: 'Chair', icon: 'fas fa-chair', description: 'Desk chair' },
+            { id: 'shelf', name: 'Bookshelf', icon: 'fas fa-book', description: 'Storage' },
+            { id: 'dresser', name: 'Dresser', icon: 'fas fa-archive', description: 'Clothing storage' },
+            { id: 'lamp', name: 'Lamp', icon: 'fas fa-lightbulb', description: 'Lighting' },
+            { id: 'rug', name: 'Rug', icon: 'fas fa-square', description: 'Floor covering' },
+            { id: 'plant', name: 'Plant', icon: 'fas fa-leaf', description: 'Decoration' }
+        ];
+
+        // Space-saving tips
+        const tipsData = [
+            { 
+                icon: 'fas fa-bed', 
+                title: 'Use Under-Bed Storage', 
+                description: 'Maximize space by using storage containers that fit under your bed for out-of-season clothing or extra supplies.' 
+            },
+            { 
+                icon: 'fas fa-tshirt', 
+                title: 'Wall Hooks for Accessories', 
+                description: 'Install hooks on walls or behind doors to hang bags, hats, and jackets instead of using valuable floor space.' 
+            },
+            { 
+                icon: 'fas fa-box-open', 
+                title: 'Multi-functional Furniture', 
+                description: 'Choose furniture that serves multiple purposes, like ottomans with storage or a desk that doubles as a nightstand.' 
+            },
+            { 
+                icon: 'fas fa-layer-group', 
+                title: 'Vertical Storage Solutions', 
+                description: 'Use vertical space with tall bookshelves, over-door organizers, and wall-mounted shelves to free up floor area.' 
+            },
+            { 
+                icon: 'fas fa-plug', 
+                title: 'Cable Management', 
+                description: 'Keep cords organized and out of sight with cable clips, sleeves, or boxes to reduce clutter and tripping hazards.' 
+            },
+            { 
+                icon: 'fas fa-swatchbook', 
+                title: 'Color Coordination', 
+                description: 'Use a cohesive color scheme to make the space feel larger and more organized rather than chaotic.' 
+            },
+            { 
+                icon: 'fas fa-lightbulb', 
+                title: 'Strategic Lighting', 
+                description: 'Use multiple light sources at different heights to make the room feel brighter and more spacious.' 
+            },
+            { 
+                icon: 'fas fa-minus-circle', 
+                title: 'Minimalist Approach', 
+                description: 'Regularly declutter and only keep items that you truly need or love to prevent overcrowding your limited space.' 
+            }
+        ];
+
+        // Budget variables
+        let budgetItemsList = [];
+        const BUDGET_LIMIT = 5000;
+
+        // Initialize the page
+        function init() {
+            loadMotivationalQuote();
+            createDormGrid();
+            createFurnitureItems();
+            createTips();
+            loadBudget();
+            initSlider();
+            checkDarkModePreference();
+            setupEventListeners();
+        }
+
+        // Load a random motivational quote
+        function loadMotivationalQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            motivationalQuote.textContent = `"${quotes[randomIndex]}"`;
+        }
+
+        // Create the dorm grid
+        function createDormGrid() {
+            dormGrid.innerHTML = '';
+            
+            for (let i = 0; i < 16; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                cell.setAttribute('data-cell', i);
+                dormGrid.appendChild(cell);
+            }
+            
+            // Load saved layout from localStorage
+            loadSavedLayout();
+        }
+
+        // Create furniture items
+        function createFurnitureItems() {
+            furnitureItems.innerHTML = '';
+            
+            furnitureData.forEach(item => {
+                const furnitureElement = document.createElement('div');
+                furnitureElement.className = 'furniture-item';
+                furnitureElement.setAttribute('draggable', 'true');
+                furnitureElement.setAttribute('data-id', item.id);
+                
+                furnitureElement.innerHTML = `
+                    <div class="furniture-icon">
+                        <i class="${item.icon}"></i>
+                    </div>
+                    <div class="furniture-details">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                    </div>
+                `;
+                
+                furnitureItems.appendChild(furnitureElement);
+            });
+            
+            // Set up drag and drop
+            setupDragAndDrop();
+        }
+
+        // Set up drag and drop functionality
+        function setupDragAndDrop() {
+            const furnitureItems = document.querySelectorAll('.furniture-item');
+            const gridCells = document.querySelectorAll('.grid-cell');
+            
+            furnitureItems.forEach(item => {
+                item.addEventListener('dragstart', handleDragStart);
+            });
+            
+            gridCells.forEach(cell => {
+                cell.addEventListener('dragover', handleDragOver);
+                cell.addEventListener('drop', handleDrop);
+                cell.addEventListener('dragenter', handleDragEnter);
+                cell.addEventListener('dragleave', handleDragLeave);
+            });
+        }
+
+        // Drag and drop event handlers
+        function handleDragStart(e) {
+            e.dataTransfer.setData('text/plain', e.target.getAttribute('data-id'));
+            setTimeout(() => {
+                e.target.style.opacity = '0.4';
+            }, 0);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain');
+            const draggedElement = document.querySelector(`[data-id="${id}"]`);
+            
+            if (draggedElement && e.target.classList.contains('grid-cell')) {
+                // Clear the cell first
+                e.target.innerHTML = '';
+                
+                // Create a new element for the grid cell
+                const furnitureItem = furnitureData.find(item => item.id === id);
+                const newElement = document.createElement('div');
+                newElement.className = 'furniture-item grid-item';
+                newElement.setAttribute('data-id', id);
+                
+                newElement.innerHTML = `
+                    <div class="furniture-icon">
+                        <i class="${furnitureItem.icon}"></i>
+                    </div>
+                    <div class="furniture-details">
+                        <h3>${furnitureItem.name}</h3>
+                    </div>
+                `;
+                
+                e.target.appendChild(newElement);
+                draggedElement.style.opacity = '1';
+                
+                // Save layout to localStorage
+                saveLayout();
+            }
+        }
+
+        function handleDragEnter(e) {
+            e.preventDefault();
+            if (e.target.classList.contains('grid-cell')) {
+                e.target.style.backgroundColor = 'rgba(93, 138, 168, 0.2)';
+            }
+        }
+
+        function handleDragLeave(e) {
+            if (e.target.classList.contains('grid-cell')) {
+                e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+            }
+        }
+
+        // Save layout to localStorage
+        function saveLayout() {
+            const layout = [];
+            const gridItems = document.querySelectorAll('.grid-cell');
+            
+            gridItems.forEach((cell, index) => {
+                const item = cell.querySelector('.furniture-item');
+                if (item) {
+                    layout.push({
+                        cell: index,
+                        id: item.getAttribute('data-id')
+                    });
+                }
+            });
+            
+            localStorage.setItem('dormLayout', JSON.stringify(layout));
+        }
+
+        // Load saved layout from localStorage
+        function loadSavedLayout() {
+            const savedLayout = localStorage.getItem('dormLayout');
+            
+            if (savedLayout) {
+                const layout = JSON.parse(savedLayout);
+                
+                layout.forEach(item => {
+                    const cell = document.querySelector(`[data-cell="${item.cell}"]`);
+                    const furnitureItem = furnitureData.find(f => f.id === item.id);
+                    
+                    if (cell && furnitureItem) {
+                        const newElement = document.createElement('div');
+                        newElement.className = 'furniture-item grid-item';
+                        newElement.setAttribute('data-id', item.id);
+                        
+                        newElement.innerHTML = `
+                            <div class="furniture-icon">
+                                <i class="${furnitureItem.icon}"></i>
+                            </div>
+                            <div class="furniture-details">
+                                <h3>${furnitureItem.name}</h3>
+                            </div>
+                        `;
+                        
+                        cell.appendChild(newElement);
+                    }
+                });
+            }
+        }
+
+        // Create tips cards
+        function createTips() {
+            tipsGrid.innerHTML = '';
+            
+            tipsData.forEach((tip, index) => {
+                const tipCard = document.createElement('div');
+                tipCard.className = 'tip-card';
+                
+                tipCard.innerHTML = `
+                    <div class="tip-icon">
+                        <i class="${tip.icon}"></i>
+                    </div>
+                    <h3>${tip.title}</h3>
+                    <p>${tip.description}</p>
+                `;
+                
+                tipsGrid.appendChild(tipCard);
+                
+                // Add animation delay
+                setTimeout(() => {
+                    tipCard.classList.add('visible');
+                }, index * 100);
+            });
+        }
+
+        // Budget functions
+        function loadBudget() {
+            const savedBudget = localStorage.getItem('dormBudget');
+            
+            if (savedBudget) {
+                budgetItemsList = JSON.parse(savedBudget);
+                updateBudgetDisplay();
+            } else {
+                budgetItemsList = [];
+            }
+        }
+
+        function saveBudget() {
+            localStorage.setItem('dormBudget', JSON.stringify(budgetItemsList));
+        }
+
+        function updateBudgetDisplay() {
+            // Calculate totals
+            const total = budgetItemsList.reduce((sum, item) => sum + item.cost, 0);
+            const remaining = BUDGET_LIMIT - total;
+            const percentage = (total / BUDGET_LIMIT) * 100;
+            
+            // Update UI
+            totalSpent.textContent = `₹${total}`;
+            remainingBudget.textContent = `₹${remaining}`;
+            budgetFill.style.width = `${percentage}%`;
+            
+            // Update message
+            if (total === 0) {
+                budgetMessage.textContent = "Add items to start tracking your budget";
+                budgetMessage.style.color = '';
+            } else if (remaining >= 0) {
+                budgetMessage.textContent = `You're within budget! ₹${remaining} remaining.`;
+                budgetMessage.style.color = 'var(--secondary-color)';
+            } else {
+                budgetMessage.textContent = `You're over budget by ₹${Math.abs(remaining)}.`;
+                budgetMessage.style.color = 'var(--accent-color)';
+            }
+            
+            // Update budget items list
+            updateBudgetItemsList();
+            
+            // Save to localStorage
+            saveBudget();
+        }
+
+        function updateBudgetItemsList() {
+            budgetItems.innerHTML = '';
+            
+            budgetItemsList.forEach((item, index) => {
+                const budgetItem = document.createElement('div');
+                budgetItem.className = 'budget-item';
+                
+                budgetItem.innerHTML = `
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-cost">₹${item.cost}</div>
+                    <button class="item-remove" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                budgetItems.appendChild(budgetItem);
+            });
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.item-remove').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    budgetItemsList.splice(index, 1);
+                    updateBudgetDisplay();
+                });
+            });
+        }
+
+        function addBudgetItem() {
+            const name = itemNameInput.value.trim();
+            const cost = parseInt(itemCostInput.value);
+            
+            if (!name || isNaN(cost) || cost <= 0) {
+                alert('Please enter a valid item name and cost');
+                return;
+            }
+            
+            budgetItemsList.push({ name, cost });
+            itemNameInput.value = '';
+            itemCostInput.value = '';
+            
+            updateBudgetDisplay();
+        }
+
+        function clearBudget() {
+            if (confirm('Are you sure you want to clear all budget items?')) {
+                budgetItemsList = [];
+                updateBudgetDisplay();
+            }
+        }
+
+        // Before/After slider
+        function initSlider() {
+            let isDragging = false;
+            
+            sliderHandle.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', function() {
+                    isDragging = false;
+                    document.removeEventListener('mousemove', handleMouseMove);
+                });
+            });
+            
+            function handleMouseMove(e) {
+                if (!isDragging) return;
+                
+                const sliderRect = slider.getBoundingClientRect();
+                let x = e.clientX - sliderRect.left;
+                
+                // Constrain to slider boundaries
+                x = Math.max(0, Math.min(x, sliderRect.width));
+                
+                // Update slider position
+                const percentage = (x / sliderRect.width) * 100;
+                sliderBefore.style.width = `${percentage}%`;
+                sliderHandle.style.left = `${percentage}%`;
+            }
+            
+            // Touch support for mobile
+            sliderHandle.addEventListener('touchstart', function(e) {
+                isDragging = true;
+                document.addEventListener('touchmove', handleTouchMove);
+                document.addEventListener('touchend', function() {
+                    isDragging = false;
+                    document.removeEventListener('touchmove', handleTouchMove);
+                });
+            });
+            
+            function handleTouchMove(e) {
+                if (!isDragging) return;
+                
+                const sliderRect = slider.getBoundingClientRect();
+                let x = e.touches[0].clientX - sliderRect.left;
+                
+                // Constrain to slider boundaries
+                x = Math.max(0, Math.min(x, sliderRect.width));
+                
+                // Update slider position
+                const percentage = (x / sliderRect.width) * 100;
+                sliderBefore.style.width = `${percentage}%`;
+                sliderHandle.style.left = `${percentage}%`;
+            }
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkModeToggle.querySelector('i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // Check for saved dark mode preference
+        function checkDarkModePreference() {
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+                const icon = darkModeToggle.querySelector('i');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            darkModeToggle.addEventListener('click', toggleDarkMode);
+            resetLayoutBtn.addEventListener('click', resetLayout);
+            addItemBtn.addEventListener('click', addBudgetItem);
+            clearAllBtn.addEventListener('click', clearBudget);
+            
+            // Allow adding budget items with Enter key
+            itemCostInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addBudgetItem();
+                }
+            });
+        }
+
+        // Reset layout function
+        function resetLayout() {
+            if (confirm('Are you sure you want to reset the layout?')) {
+                const gridItems = document.querySelectorAll('.grid-cell');
+                gridItems.forEach(cell => {
+                    cell.innerHTML = '';
+                });
+                localStorage.removeItem('dormLayout');
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

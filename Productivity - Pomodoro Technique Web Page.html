@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity - Pomodoro Technique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-dark: #4338ca;
+            --secondary-color: #0ea5e9;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary-color: #38bdf8;
+            --accent-color: #fbbf24;
+            --success-color: #34d399;
+            --text-dark: #f1f5f9;
+            --text-light: #cbd5e1;
+            --bg-light: #0f172a;
+            --bg-white: #1e293b;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-tagline {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .header-description {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary-color);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Timer Section */
+        .timer-section {
+            padding: 100px 0;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            margin: -50px 20px 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--text-dark);
+        }
+
+        .timer-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .timer-display {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0%, var(--border-color) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .timer-circle::before {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            background-color: var(--bg-white);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer-text {
+            position: absolute;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            z-index: 1;
+        }
+
+        .timer-mode {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .timer-btn {
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .timer-btn-start {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .timer-btn-pause {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .timer-btn-reset {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        .timer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .session-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .session-btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .session-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Custom Time Section */
+        .custom-time-section {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .custom-time-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .custom-time-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .time-input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time-input-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .time-input {
+            width: 80px;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .time-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+
+        .custom-time-btn {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .custom-time-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Progress Tracker */
+        .progress-section {
+            padding: 60px 0;
+            background-color: var(--bg-light);
+        }
+
+        .progress-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .progress-stat {
+            background-color: var(--bg-white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            min-width: 150px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .progress-message {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            margin: 30px auto;
+            max-width: 500px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            padding: 100px 0;
+            background-color: var(--bg-white);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .tip-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tip-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .tip-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .tip-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--bg-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-white);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(79, 70, 229, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .header-description {
+                font-size: 1rem;
+            }
+            
+            .timer-display {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .timer-text {
+                font-size: 2.8rem;
+            }
+            
+            .timer-controls {
+                flex-wrap: wrap;
+            }
+            
+            .progress-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .custom-time-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timer-display {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .timer-text {
+                font-size: 2.2rem;
+            }
+            
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timer-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .session-selector {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="category-tagline">Student Life Hacks & Tips</div>
+                <h1>Productivity</h1>
+                <h2>The Pomodoro Technique Explained</h2>
+                <p class="header-description">How to use the Pomodoro technique to boost focus and prevent burnout during study sessions.</p>
+                <a href="#timer" class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i> Start Focus Timer
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Timer Section -->
+    <section class="timer-section" id="timer">
+        <div class="container">
+            <h2 class="section-title">Focus Timer</h2>
+            <div class="timer-container">
+                <div class="timer-display">
+                    <div class="timer-circle" id="timerCircle">
+                        <div class="timer-text" id="timerText">25:00</div>
+                    </div>
+                </div>
+                <div class="timer-mode" id="timerMode">Focus Time</div>
+                <div class="timer-controls">
+                    <button class="timer-btn timer-btn-start" id="startBtn">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="timer-btn timer-btn-pause" id="pauseBtn" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="timer-btn timer-btn-reset" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div class="session-selector">
+                    <button class="session-btn active" data-minutes="25">Focus (25m)</button>
+                    <button class="session-btn" data-minutes="5">Short Break (5m)</button>
+                    <button class="session-btn" data-minutes="15">Long Break (15m)</button>
+                </div>
+                
+                <!-- Custom Time Section -->
+                <div class="custom-time-section">
+                    <h3 class="custom-time-title">Custom Timer</h3>
+                    <div class="custom-time-controls">
+                        <div class="time-input-group">
+                            <label class="time-input-label" for="focusMinutes">Focus (minutes)</label>
+                            <input type="number" class="time-input" id="focusMinutes" min="1" max="60" value="25">
+                        </div>
+                        <div class="time-input-group">
+                            <label class="time-input-label" for="shortBreakMinutes">Short Break (minutes)</label>
+                            <input type="number" class="time-input" id="shortBreakMinutes" min="1" max="30" value="5">
+                        </div>
+                        <div class="time-input-group">
+                            <label class="time-input-label" for="longBreakMinutes">Long Break (minutes)</label>
+                            <input type="number" class="time-input" id="longBreakMinutes" min="1" max="60" value="15">
+                        </div>
+                    </div>
+                    <button class="custom-time-btn" id="applyCustomTime">
+                        <i class="fas fa-check"></i> Apply Custom Times
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="progress-container">
+                <h2 class="section-title">Your Progress</h2>
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <div class="stat-value" id="todayCount">0</div>
+                        <div class="stat-label">Today</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="stat-value" id="totalCount">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="stat-value" id="goalCount">0/4</div>
+                        <div class="stat-label">Daily Goal</div>
+                    </div>
+                </div>
+                <div class="progress-message" id="progressMessage">Start your first Pomodoro session!</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="container">
+            <h2 class="section-title">How to Use the Pomodoro Technique</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3>Step 1: Choose a Task</h3>
+                    <p>Select a specific task or project you want to work on during this session.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Step 2: Set a 25-Minute Timer</h3>
+                    <p>Set the timer for 25 minutes and commit to focusing solely on your task.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Step 3: Work with Focus</h3>
+                    <p>Work on your task without interruptions until the timer rings.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3>Step 4: Take a Short Break</h3>
+                    <p>Take a 5-minute break to rest your mind before the next session.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <h3>Step 5: Repeat and Take a Long Break</h3>
+                    <p>After 4 sessions, take a longer 15-30 minute break to recharge.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Step 6: Track Your Progress</h3>
+                    <p>Keep track of completed sessions to maintain motivation and consistency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Productivity - Pomodoro Technique | Student Life Hacks & Tips</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const timerCircle = document.getElementById('timerCircle');
+        const timerText = document.getElementById('timerText');
+        const timerMode = document.getElementById('timerMode');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const sessionButtons = document.querySelectorAll('.session-btn');
+        const todayCount = document.getElementById('todayCount');
+        const totalCount = document.getElementById('totalCount');
+        const goalCount = document.getElementById('goalCount');
+        const progressMessage = document.getElementById('progressMessage');
+        const progressFill = document.getElementById('progressFill');
+        const focusMinutesInput = document.getElementById('focusMinutes');
+        const shortBreakMinutesInput = document.getElementById('shortBreakMinutes');
+        const longBreakMinutesInput = document.getElementById('longBreakMinutes');
+        const applyCustomTimeBtn = document.getElementById('applyCustomTime');
+
+        // Timer variables
+        let timer;
+        let isRunning = false;
+        let timeLeft = 25 * 60; // 25 minutes in seconds
+        let currentMode = 'focus'; // 'focus', 'shortBreak', 'longBreak'
+        let totalSeconds = 25 * 60;
+
+        // Custom time settings
+        let customTimes = {
+            focus: 25,
+            shortBreak: 5,
+            longBreak: 15
+        };
+
+        // Progress tracking
+        let todayPomodoros = 0;
+        let totalPomodoros = 0;
+        const dailyGoal = 4;
+
+        // Load data from localStorage
+        function loadData() {
+            const today = new Date().toDateString();
+            const savedToday = localStorage.getItem('pomodoroToday');
+            const savedTodayDate = localStorage.getItem('pomodoroTodayDate');
+            const savedCustomTimes = localStorage.getItem('pomodoroCustomTimes');
+            
+            if (savedTodayDate === today) {
+                todayPomodoros = parseInt(savedToday) || 0;
+            } else {
+                todayPomodoros = 0;
+                localStorage.setItem('pomodoroTodayDate', today);
+            }
+            
+            totalPomodoros = parseInt(localStorage.getItem('pomodoroTotal')) || 0;
+            
+            if (savedCustomTimes) {
+                customTimes = JSON.parse(savedCustomTimes);
+                focusMinutesInput.value = customTimes.focus;
+                shortBreakMinutesInput.value = customTimes.shortBreak;
+                longBreakMinutesInput.value = customTimes.longBreak;
+            }
+            
+            updateProgress();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            const today = new Date().toDateString();
+            localStorage.setItem('pomodoroToday', todayPomodoros.toString());
+            localStorage.setItem('pomodoroTodayDate', today);
+            localStorage.setItem('pomodoroTotal', totalPomodoros.toString());
+            localStorage.setItem('pomodoroCustomTimes', JSON.stringify(customTimes));
+        }
+
+        // Update progress display
+        function updateProgress() {
+            todayCount.textContent = todayPomodoros;
+            totalCount.textContent = totalPomodoros;
+            goalCount.textContent = `${todayPomodoros}/${dailyGoal}`;
+            
+            // Update progress bar
+            const progressPercentage = Math.min((todayPomodoros / dailyGoal) * 100, 100);
+            progressFill.style.width = `${progressPercentage}%`;
+            
+            // Update progress message
+            if (todayPomodoros === 0) {
+                progressMessage.textContent = "Start your first Pomodoro session!";
+            } else if (todayPomodoros < dailyGoal) {
+                progressMessage.textContent = "Keep going! You're making progress.";
+            } else if (todayPomodoros === dailyGoal) {
+                progressMessage.textContent = "Amazing! You've reached your daily goal!";
+            } else {
+                progressMessage.textContent = "Incredible! You're exceeding expectations!";
+            }
+            
+            saveData();
+        }
+
+        // Format time as MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Update timer display
+        function updateTimer() {
+            timerText.textContent = formatTime(timeLeft);
+            
+            // Update circular progress
+            const progressPercentage = 100 - (timeLeft / totalSeconds) * 100;
+            timerCircle.style.background = `conic-gradient(var(--primary-color) ${progressPercentage}%, var(--border-color) ${progressPercentage}%)`;
+        }
+
+        // Start the timer
+        function startTimer() {
+            if (isRunning) return;
+            
+            isRunning = true;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timerComplete();
+                }
+            }, 1000);
+        }
+
+        // Pause the timer
+        function pauseTimer() {
+            if (!isRunning) return;
+            
+            isRunning = false;
+            clearInterval(timer);
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        // Reset the timer
+        function resetTimer() {
+            pauseTimer();
+            timeLeft = totalSeconds;
+            updateTimer();
+        }
+
+        // Handle timer completion
+        function timerComplete() {
+            isRunning = false;
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            
+            // Play completion sound
+            playCompletionSound();
+            
+            // Add visual feedback
+            document.body.classList.add('pulse');
+            setTimeout(() => {
+                document.body.classList.remove('pulse');
+            }, 3000);
+            
+            // Update progress if it was a focus session
+            if (currentMode === 'focus') {
+                todayPomodoros++;
+                totalPomodoros++;
+                updateProgress();
+            }
+            
+            // Auto-start next session
+            if (currentMode === 'focus') {
+                // After focus session, start short break
+                if (todayPomodoros % 4 === 0) {
+                    switchSession('longBreak');
+                } else {
+                    switchSession('shortBreak');
+                }
+                startTimer();
+            } else {
+                // After break, start focus session
+                switchSession('focus');
+            }
+        }
+
+        // Play completion sound
+        function playCompletionSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(600, audioContext.currentTime + 0.1);
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Switch between session types
+        function switchSession(mode) {
+            // Remove active class from all buttons
+            sessionButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Set new mode and time
+            if (mode === 'focus') {
+                currentMode = 'focus';
+                timeLeft = customTimes.focus * 60;
+                totalSeconds = customTimes.focus * 60;
+                timerMode.textContent = 'Focus Time';
+                sessionButtons[0].classList.add('active');
+                sessionButtons[0].textContent = `Focus (${customTimes.focus}m)`;
+            } else if (mode === 'shortBreak') {
+                currentMode = 'shortBreak';
+                timeLeft = customTimes.shortBreak * 60;
+                totalSeconds = customTimes.shortBreak * 60;
+                timerMode.textContent = 'Short Break';
+                sessionButtons[1].classList.add('active');
+                sessionButtons[1].textContent = `Short Break (${customTimes.shortBreak}m)`;
+            } else if (mode === 'longBreak') {
+                currentMode = 'longBreak';
+                timeLeft = customTimes.longBreak * 60;
+                totalSeconds = customTimes.longBreak * 60;
+                timerMode.textContent = 'Long Break';
+                sessionButtons[2].classList.add('active');
+                sessionButtons[2].textContent = `Long Break (${customTimes.longBreak}m)`;
+            }
+            
+            updateTimer();
+        }
+
+        // Apply custom time settings
+        function applyCustomTimes() {
+            // Get values from inputs
+            const focusMinutes = parseInt(focusMinutesInput.value) || 25;
+            const shortBreakMinutes = parseInt(shortBreakMinutesInput.value) || 5;
+            const longBreakMinutes = parseInt(longBreakMinutesInput.value) || 15;
+            
+            // Validate inputs
+            if (focusMinutes < 1 || focusMinutes > 60) {
+                alert('Focus time must be between 1 and 60 minutes');
+                return;
+            }
+            
+            if (shortBreakMinutes < 1 || shortBreakMinutes > 30) {
+                alert('Short break time must be between 1 and 30 minutes');
+                return;
+            }
+            
+            if (longBreakMinutes < 1 || longBreakMinutes > 60) {
+                alert('Long break time must be between 1 and 60 minutes');
+                return;
+            }
+            
+            // Update custom times
+            customTimes.focus = focusMinutes;
+            customTimes.shortBreak = shortBreakMinutes;
+            customTimes.longBreak = longBreakMinutes;
+            
+            // Save to localStorage
+            saveData();
+            
+            // Update current session if needed
+            if (currentMode === 'focus') {
+                timeLeft = customTimes.focus * 60;
+                totalSeconds = customTimes.focus * 60;
+            } else if (currentMode === 'shortBreak') {
+                timeLeft = customTimes.shortBreak * 60;
+                totalSeconds = customTimes.shortBreak * 60;
+            } else if (currentMode === 'longBreak') {
+                timeLeft = customTimes.longBreak * 60;
+                totalSeconds = customTimes.longBreak * 60;
+            }
+            
+            // Update timer display
+            updateTimer();
+            
+            // Update session buttons
+            sessionButtons[0].textContent = `Focus (${customTimes.focus}m)`;
+            sessionButtons[1].textContent = `Short Break (${customTimes.shortBreak}m)`;
+            sessionButtons[2].textContent = `Long Break (${customTimes.longBreak}m)`;
+            
+            // Show confirmation
+            progressMessage.textContent = "Custom times applied successfully!";
+            setTimeout(() => {
+                updateProgress();
+            }, 2000);
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkModeToggle.querySelector('i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // Check for saved dark mode preference
+        function checkDarkModePreference() {
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+                const icon = darkModeToggle.querySelector('i');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+        darkModeToggle.addEventListener('click', toggleDarkMode);
+        applyCustomTimeBtn.addEventListener('click', applyCustomTimes);
+
+        // Session selector buttons
+        sessionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const minutes = parseInt(button.getAttribute('data-minutes'));
+                
+                if (minutes === 25) {
+                    switchSession('focus');
+                } else if (minutes === 5) {
+                    switchSession('shortBreak');
+                } else if (minutes === 15) {
+                    switchSession('longBreak');
+                }
+                
+                resetTimer();
+            });
+        });
+
+        // Initialize
+        function init() {
+            loadData();
+            checkDarkModePreference();
+            updateTimer();
+        }
+
+        // Start the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

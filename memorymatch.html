@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning Games</title>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --text-lighter: #9ca3af;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-white);
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            font-weight: 600;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0da271;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .topic-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-white);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            aspect-ratio: 1;
+            background-color: var(--primary-color);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card.flipped {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            background-color: var(--secondary-color);
+            cursor: default;
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .card-front {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .card-back {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            border: 2px solid var(--border-color);
+        }
+
+        .win-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .modal-content h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+        }
+
+        .modal-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .modal-stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .best-score {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(1000px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .stats {
+                justify-content: space-around;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .modal-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Interactive Learning Games</h1>
+            <h2>Memory Match: Study Terms</h2>
+            <p>Test your memory by matching study-related terms and definitions.</p>
+        </header>
+
+        <div class="game-controls">
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value" id="timer">0</span>
+                    <span class="stat-label">Seconds</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="moves">0</span>
+                    <span class="stat-label">Moves</span>
+                </div>
+            </div>
+            <div class="controls">
+                <div class="topic-selector">
+                    <label for="topic">Topic:</label>
+                    <select id="topic">
+                        <option value="science">Science</option>
+                        <option value="math">Mathematics</option>
+                        <option value="history">History</option>
+                        <option value="literature">Literature</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="restart">
+                    <i class="fas fa-redo"></i> Restart Game
+                </button>
+            </div>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+
+        <div class="win-modal" id="winModal">
+            <div class="modal-content">
+                <h2>Congratulations! You Win!</h2>
+                <div class="modal-stats">
+                    <div class="modal-stat">
+                        <span class="modal-stat-value" id="winTime">0</span>
+                        <span class="modal-stat-label">Seconds</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-value" id="winMoves">0</span>
+                        <span class="modal-stat-label">Moves</span>
+                    </div>
+                </div>
+                <div class="best-score" id="bestScore">
+                    Best Score: Not set yet
+                </div>
+                <button class="btn btn-secondary" id="playAgain">
+                    <i class="fas fa-play"></i> Play Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game data - terms and definitions for different topics
+        const gameData = {
+            science: [
+                { term: "Photosynthesis", definition: "Process by which plants convert sunlight into energy" },
+                { term: "Mitochondria", definition: "Powerhouse of the cell, produces ATP" },
+                { term: "DNA", definition: "Molecule carrying genetic instructions" },
+                { term: "Atom", definition: "Basic unit of a chemical element" },
+                { term: "Gravity", definition: "Force that attracts objects toward each other" },
+                { term: "Evolution", definition: "Process of change in species over time" },
+                { term: "Ecosystem", definition: "Community of interacting organisms" },
+                { term: "Molecule", definition: "Group of atoms bonded together" }
+            ],
+            math: [
+                { term: "Algebra", definition: "Branch of mathematics using symbols and letters" },
+                { term: "Geometry", definition: "Study of shapes, sizes and properties of space" },
+                { term: "Calculus", definition: "Mathematics of change and motion" },
+                { term: "Theorem", definition: "Statement proven true through reasoning" },
+                { term: "Variable", definition: "Symbol representing an unknown value" },
+                { term: "Equation", definition: "Mathematical statement of equality" },
+                { term: "Function", definition: "Relation between inputs and outputs" },
+                { term: "Derivative", definition: "Rate of change of a function" }
+            ],
+            history: [
+                { term: "Renaissance", definition: "Cultural rebirth in Europe 14th-17th centuries" },
+                { term: "Revolution", definition: "Forcible overthrow of a government" },
+                { term: "Democracy", definition: "Government by the people, for the people" },
+                { term: "Colonialism", definition: "Policy of acquiring control over other territories" },
+                { term: "Industrialization", definition: "Development of industries in a country" },
+                { term: "Imperialism", definition: "Policy of extending a country's power" },
+                { term: "Nationalism", definition: "Identification with one's own nation" },
+                { term: "Civilization", definition: "Advanced stage of human social development" }
+            ],
+            literature: [
+                { term: "Metaphor", definition: "Figure of speech comparing unlike things" },
+                { term: "Protagonist", definition: "Main character in a story" },
+                { term: "Antagonist", definition: "Character who opposes the protagonist" },
+                { term: "Symbolism", definition: "Use of symbols to represent ideas" },
+                { term: "Irony", definition: "Contrast between expectation and reality" },
+                { term: "Alliteration", definition: "Repetition of initial consonant sounds" },
+                { term: "Sonnet", definition: "14-line poem with specific rhyme scheme" },
+                { term: "Genre", definition: "Category of artistic composition" }
+            ]
+        };
+
+        // DOM Elements
+        const gameBoard = document.getElementById('gameBoard');
+        const timerElement = document.getElementById('timer');
+        const movesElement = document.getElementById('moves');
+        const restartButton = document.getElementById('restart');
+        const topicSelect = document.getElementById('topic');
+        const winModal = document.getElementById('winModal');
+        const winTimeElement = document.getElementById('winTime');
+        const winMovesElement = document.getElementById('winMoves');
+        const bestScoreElement = document.getElementById('bestScore');
+        const playAgainButton = document.getElementById('playAgain');
+
+        // Game state variables
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let timer = 0;
+        let timerInterval;
+        let gameStarted = false;
+        let currentTopic = 'science';
+
+        // Initialize the game
+        function initGame() {
+            // Reset game state
+            clearInterval(timerInterval);
+            timer = 0;
+            moves = 0;
+            matchedPairs = 0;
+            flippedCards = [];
+            gameStarted = false;
+            
+            // Update UI
+            timerElement.textContent = timer;
+            movesElement.textContent = moves;
+            
+            // Get current topic
+            currentTopic = topicSelect.value;
+            
+            // Create card pairs
+            createCards();
+            
+            // Render cards
+            renderCards();
+        }
+
+        // Create card pairs from current topic
+        function createCards() {
+            const topicData = gameData[currentTopic];
+            cards = [];
+            
+            // Create pairs of cards (term and definition)
+            topicData.forEach((item, index) => {
+                cards.push({
+                    id: index * 2,
+                    content: item.term,
+                    type: 'term',
+                    pairId: index
+                });
+                
+                cards.push({
+                    id: index * 2 + 1,
+                    content: item.definition,
+                    type: 'definition',
+                    pairId: index
+                });
+            });
+            
+            // Shuffle the cards
+            shuffleCards();
+        }
+
+        // Fisher-Yates shuffle algorithm
+        function shuffleCards() {
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+        }
+
+        // Render cards to the game board
+        function renderCards() {
+            gameBoard.innerHTML = '';
+            
+            cards.forEach(card => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.dataset.id = card.id;
+                cardElement.dataset.pairId = card.pairId;
+                
+                cardElement.innerHTML = `
+                    <div class="card-front">
+                        <i class="fas fa-question"></i>
+                    </div>
+                    <div class="card-back">
+                        ${card.content}
+                    </div>
+                `;
+                
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                gameBoard.appendChild(cardElement);
+            });
+        }
+
+        // Flip a card when clicked
+        function flipCard(cardElement) {
+            // Don't allow flipping if:
+            // - Card is already flipped or matched
+            // - Two cards are already flipped (waiting for match check)
+            if (cardElement.classList.contains('flipped') || 
+                cardElement.classList.contains('matched') || 
+                flippedCards.length >= 2) {
+                return;
+            }
+            
+            // Start timer on first card flip
+            if (!gameStarted) {
+                startTimer();
+                gameStarted = true;
+            }
+            
+            // Flip the card
+            cardElement.classList.add('flipped');
+            flippedCards.push(cardElement);
+            
+            // Check for match if two cards are flipped
+            if (flippedCards.length === 2) {
+                moves++;
+                movesElement.textContent = moves;
+                checkForMatch();
+            }
+        }
+
+        // Check if the two flipped cards match
+        function checkForMatch() {
+            const [card1, card2] = flippedCards;
+            const pairId1 = card1.dataset.pairId;
+            const pairId2 = card2.dataset.pairId;
+            
+            if (pairId1 === pairId2) {
+                // Match found
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                // Clear flipped cards
+                flippedCards = [];
+                
+                // Check if game is complete
+                if (matchedPairs === cards.length / 2) {
+                    endGame();
+                }
+            } else {
+                // No match - flip cards back after a delay
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        // Start the game timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timer++;
+                timerElement.textContent = timer;
+            }, 1000);
+        }
+
+        // End the game and show win modal
+        function endGame() {
+            clearInterval(timerInterval);
+            
+            // Update win modal with stats
+            winTimeElement.textContent = timer;
+            winMovesElement.textContent = moves;
+            
+            // Check and update best score
+            updateBestScore();
+            
+            // Show win modal
+            winModal.style.display = 'flex';
+            
+            // Create confetti effect
+            createConfetti();
+        }
+
+        // Update best score in localStorage
+        function updateBestScore() {
+            const storageKey = `bestScore_${currentTopic}`;
+            const currentBest = localStorage.getItem(storageKey);
+            
+            if (!currentBest || moves < parseInt(currentBest)) {
+                localStorage.setItem(storageKey, moves.toString());
+                bestScoreElement.textContent = `New Best Score: ${moves} moves!`;
+            } else {
+                bestScoreElement.textContent = `Best Score: ${currentBest} moves`;
+            }
+        }
+
+        // Create confetti animation
+        function createConfetti() {
+            const modalContent = document.querySelector('.modal-content');
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random position and color
+                const left = Math.random() * 100;
+                const color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                const size = Math.random() * 10 + 5;
+                const delay = Math.random() * 2;
+                const duration = Math.random() * 3 + 2;
+                
+                confetti.style.left = `${left}%`;
+                confetti.style.backgroundColor = color;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.animation = `confetti-fall ${duration}s ease-in ${delay}s forwards`;
+                
+                modalContent.appendChild(confetti);
+            }
+        }
+
+        // Event Listeners
+        restartButton.addEventListener('click', initGame);
+        playAgainButton.addEventListener('click', () => {
+            winModal.style.display = 'none';
+            initGame();
+        });
+        topicSelect.addEventListener('change', initGame);
+
+        // Initialize the game when page loads
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

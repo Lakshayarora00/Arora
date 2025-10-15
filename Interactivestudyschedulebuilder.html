@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Study Schedule Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --text-lighter: #9ca3af;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><polygon fill="white" points="0,0 1000,1000 0,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Motivational Quote */
+        .quote-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .author {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        /* Schedule Builder */
+        .schedule-builder {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .input-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .input-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .input-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-title i {
+            font-size: 1.5rem;
+        }
+
+        .subject-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input, select, button {
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--border-color);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #0da271;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-light);
+        }
+
+        .subject-list {
+            margin-top: 15px;
+        }
+
+        .subject-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            margin-bottom: 8px;
+        }
+
+        .subject-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .remove-subject {
+            color: var(--danger-color);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .days-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .day-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .day-checkbox input {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Timetable */
+        .timetable-container {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .timetable-container.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .timetable {
+            display: grid;
+            grid-template-columns: 100px repeat(7, 1fr);
+            gap: 1px;
+            background-color: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .time-slot {
+            background-color: var(--bg-white);
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .day-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .schedule-slot {
+            background-color: var(--bg-white);
+            padding: 10px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .schedule-slot:hover {
+            background-color: var(--bg-light);
+        }
+
+        .schedule-slot.filled {
+            background-color: rgba(79, 70, 229, 0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .subject-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .session-duration {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .timetable-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* Productivity Tips */
+        .tips-section {
+            margin-top: 60px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .tip-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .tip-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .tip-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            margin-top: 60px;
+        }
+
+        .progress-container {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .progress-stat {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .sessions .stat-value {
+            color: var(--primary-color);
+        }
+
+        .hours .stat-value {
+            color: var(--secondary-color);
+        }
+
+        .days .stat-value {
+            color: var(--accent-color);
+        }
+
+        .progress-bar-container {
+            margin-top: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* Floating Reset Button */
+        .floating-reset {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--danger-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .floating-reset:hover {
+            transform: scale(1.1);
+            background-color: #dc2626;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .timetable {
+                grid-template-columns: 60px repeat(7, 1fr);
+                font-size: 0.8rem;
+            }
+            
+            .time-slot, .day-header, .schedule-slot {
+                padding: 8px 5px;
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .timetable-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 50px 0;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .days-selection {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .schedule-builder, .progress-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1>How to Create the Perfect Study Schedule</h1>
+                <h2>Student Life Hacks & Tips</h2>
+                <p>Learn how to build a study schedule that actually works with your lifestyle and commitments.</p>
+                
+                <div class="quote-container">
+                    <p class="quote" id="motivationalQuote">"The secret of getting ahead is getting started."</p>
+                    <p class="author" id="quoteAuthor">- Mark Twain</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Schedule Builder Section -->
+            <section class="schedule-builder">
+                <h2 class="section-title">Build Your Study Schedule</h2>
+                
+                <div class="input-group">
+                    <!-- Subjects Input -->
+                    <div class="input-card">
+                        <h3 class="input-title"><i class="fas fa-book"></i> Your Subjects</h3>
+                        <div class="subject-input">
+                            <input type="text" id="subjectInput" placeholder="Add a subject">
+                            <button class="btn" id="addSubjectBtn"><i class="fas fa-plus"></i> Add</button>
+                        </div>
+                        <div class="subject-list" id="subjectList">
+                            <!-- Subjects will be added here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Study Hours Input -->
+                    <div class="input-card">
+                        <h3 class="input-title"><i class="fas fa-clock"></i> Study Hours</h3>
+                        <div>
+                            <label for="studyHours">Available hours per day:</label>
+                            <input type="number" id="studyHours" min="1" max="12" value="3" style="width: 100%; margin-top: 10px;">
+                        </div>
+                    </div>
+                    
+                    <!-- Study Days Input -->
+                    <div class="input-card">
+                        <h3 class="input-title"><i class="fas fa-calendar"></i> Study Days</h3>
+                        <p>Select your preferred study days:</p>
+                        <div class="days-selection">
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="day" value="monday" checked> Monday
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="day" value="tuesday" checked> Tuesday
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="day" value="wednesday" checked> Wednesday
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="day" value="thursday" checked> Thursday
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="day" value="friday" checked> Friday
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="day" value="saturday"> Saturday
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="day" value="sunday"> Sunday
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn btn-secondary" id="generateScheduleBtn">
+                        <i class="fas fa-calendar-alt"></i> Generate Schedule
+                    </button>
+                </div>
+                
+                <!-- Timetable -->
+                <div class="timetable-container" id="timetableContainer">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Your Weekly Study Schedule</h3>
+                    <div class="timetable" id="timetable">
+                        <!-- Timetable will be generated here -->
+                    </div>
+                    
+                    <div class="timetable-actions">
+                        <button class="btn btn-outline" id="editScheduleBtn">
+                            <i class="fas fa-edit"></i> Edit Schedule
+                        </button>
+                        <button class="btn" id="saveScheduleBtn">
+                            <i class="fas fa-save"></i> Save Schedule
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Progress Section -->
+            <section class="progress-section">
+                <h2 class="section-title">Your Study Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <h3 class="progress-title">Weekly Overview</h3>
+                        <button class="btn btn-outline" id="markCompleteBtn">
+                            <i class="fas fa-check-circle"></i> Mark Session Complete
+                        </button>
+                    </div>
+                    
+                    <div class="progress-stats">
+                        <div class="progress-stat sessions">
+                            <div class="stat-value" id="sessionsCount">0</div>
+                            <div class="stat-label">Study Sessions</div>
+                        </div>
+                        <div class="progress-stat hours">
+                            <div class="stat-value" id="totalHours">0</div>
+                            <div class="stat-label">Total Hours</div>
+                        </div>
+                        <div class="progress-stat days">
+                            <div class="stat-value" id="studyDays">0</div>
+                            <div class="stat-label">Study Days</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-label">
+                            <span>Weekly Progress</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Productivity Tips Section -->
+            <section class="tips-section">
+                <h2 class="section-title">Productivity Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <h3 class="tip-title">Take Smart Breaks</h3>
+                        <p class="tip-description">Follow the Pomodoro Technique: study for 25 minutes, then take a 5-minute break. After four cycles, take a longer 15-30 minute break to recharge.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h3 class="tip-title">Avoid Multitasking</h3>
+                        <p class="tip-description">Focus on one subject at a time. Multitasking reduces efficiency and retention. Complete one task before moving to the next.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <h3 class="tip-title">Prioritize Sleep</h3>
+                        <p class="tip-description">Aim for 7-9 hours of quality sleep. Sleep is crucial for memory consolidation and cognitive function.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3 class="tip-title">Stay Active</h3>
+                        <p class="tip-description">Incorporate physical activity into your routine. Even 20 minutes of exercise can boost brain function and reduce stress.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3 class="tip-title">Stay Hydrated</h3>
+                        <p class="tip-description">Dehydration can impair concentration and cognitive function. Keep a water bottle nearby during study sessions.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Floating Reset Button -->
+    <div class="floating-reset" id="floatingReset" title="Reset Schedule">
+        <i class="fas fa-redo"></i>
+    </div>
+
+    <script>
+        // Motivational quotes
+        const quotes = [
+            {
+                text: "The secret of getting ahead is getting started.",
+                author: "Mark Twain"
+            },
+            {
+                text: "Don't let what you cannot do interfere with what you can do.",
+                author: "John Wooden"
+            },
+            {
+                text: "The future depends on what you do today.",
+                author: "Mahatma Gandhi"
+            },
+            {
+                text: "You don't have to be great to start, but you have to start to be great.",
+                author: "Zig Ziglar"
+            },
+            {
+                text: "The expert in anything was once a beginner.",
+                author: "Helen Hayes"
+            },
+            {
+                text: "Success is the sum of small efforts, repeated day in and day out.",
+                author: "Robert Collier"
+            }
+        ];
+
+        // DOM Elements
+        const subjectInput = document.getElementById('subjectInput');
+        const addSubjectBtn = document.getElementById('addSubjectBtn');
+        const subjectList = document.getElementById('subjectList');
+        const studyHours = document.getElementById('studyHours');
+        const generateScheduleBtn = document.getElementById('generateScheduleBtn');
+        const timetableContainer = document.getElementById('timetableContainer');
+        const timetable = document.getElementById('timetable');
+        const editScheduleBtn = document.getElementById('editScheduleBtn');
+        const saveScheduleBtn = document.getElementById('saveScheduleBtn');
+        const floatingReset = document.getElementById('floatingReset');
+        const motivationalQuote = document.getElementById('motivationalQuote');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const sessionsCount = document.getElementById('sessionsCount');
+        const totalHours = document.getElementById('totalHours');
+        const studyDays = document.getElementById('studyDays');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressFill = document.getElementById('progressFill');
+        const markCompleteBtn = document.getElementById('markCompleteBtn');
+
+        // Application state
+        let subjects = [];
+        let schedule = {};
+        let completedSessions = [];
+
+        // Initialize the application
+        function initApp() {
+            // Load saved data from localStorage
+            loadSavedData();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Start motivational quotes rotation
+            startQuoteRotation();
+            
+            // Update progress display
+            updateProgress();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Add subject button
+            addSubjectBtn.addEventListener('click', addSubject);
+            
+            // Enter key in subject input
+            subjectInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addSubject();
+                }
+            });
+            
+            // Generate schedule button
+            generateScheduleBtn.addEventListener('click', generateSchedule);
+            
+            // Edit schedule button
+            editScheduleBtn.addEventListener('click', () => {
+                timetableContainer.classList.remove('active');
+            });
+            
+            // Save schedule button
+            saveScheduleBtn.addEventListener('click', saveSchedule);
+            
+            // Floating reset button
+            floatingReset.addEventListener('click', resetSchedule);
+            
+            // Mark complete button
+            markCompleteBtn.addEventListener('click', markRandomSessionComplete);
+        }
+
+        // Add a subject to the list
+        function addSubject() {
+            const subject = subjectInput.value.trim();
+            
+            if (subject && !subjects.includes(subject)) {
+                subjects.push(subject);
+                renderSubjects();
+                subjectInput.value = '';
+            }
+        }
+
+        // Remove a subject from the list
+        function removeSubject(index) {
+            subjects.splice(index, 1);
+            renderSubjects();
+        }
+
+        // Render the subject list
+        function renderSubjects() {
+            subjectList.innerHTML = '';
+            
+            subjects.forEach((subject, index) => {
+                const subjectItem = document.createElement('div');
+                subjectItem.className = 'subject-item';
+                subjectItem.innerHTML = `
+                    <span>${subject}</span>
+                    <button class="remove-subject" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                subjectList.appendChild(subjectItem);
+            });
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-subject').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.currentTarget.getAttribute('data-index'));
+                    removeSubject(index);
+                });
+            });
+        }
+
+        // Generate the study schedule
+        function generateSchedule() {
+            if (subjects.length === 0) {
+                alert('Please add at least one subject.');
+                return;
+            }
+            
+            // Get selected days
+            const selectedDays = Array.from(document.querySelectorAll('input[name="day"]:checked'))
+                .map(checkbox => checkbox.value);
+            
+            if (selectedDays.length === 0) {
+                alert('Please select at least one study day.');
+                return;
+            }
+            
+            // Calculate hours per day
+            const hoursPerDay = parseInt(studyHours.value);
+            
+            // Generate timetable
+            generateTimetable(selectedDays, hoursPerDay);
+            
+            // Show timetable
+            timetableContainer.classList.add('active');
+            
+            // Update progress
+            updateProgress();
+            
+            // Save to localStorage
+            saveSchedule();
+        }
+
+        // Generate the timetable grid
+        function generateTimetable(days, hoursPerDay) {
+            // Clear previous timetable
+            timetable.innerHTML = '';
+            
+            // Create time slots (8 AM to 10 PM)
+            const timeSlots = [];
+            for (let hour = 8; hour <= 22; hour++) {
+                const period = hour < 12 ? 'AM' : 'PM';
+                const displayHour = hour <= 12 ? hour : hour - 12;
+                timeSlots.push(`${displayHour}:00 ${period}`);
+            }
+            
+            // Create header row
+            const headerRow = document.createElement('div');
+            headerRow.className = 'time-slot';
+            headerRow.textContent = 'Time';
+            timetable.appendChild(headerRow);
+            
+            // Add day headers
+            days.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = day.charAt(0).toUpperCase() + day.slice(1);
+                timetable.appendChild(dayHeader);
+            });
+            
+            // Create time slots and schedule cells
+            timeSlots.forEach(timeSlot => {
+                // Add time slot label
+                const timeLabel = document.createElement('div');
+                timeLabel.className = 'time-slot';
+                timeLabel.textContent = timeSlot;
+                timetable.appendChild(timeLabel);
+                
+                // Add schedule slots for each day
+                days.forEach(day => {
+                    const scheduleSlot = document.createElement('div');
+                    scheduleSlot.className = 'schedule-slot';
+                    scheduleSlot.dataset.time = timeSlot;
+                    scheduleSlot.dataset.day = day;
+                    
+                    // Randomly assign subjects to some slots
+                    if (Math.random() > 0.7 && subjects.length > 0) {
+                        const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
+                        const duration = Math.random() > 0.5 ? '1 hour' : '2 hours';
+                        
+                        scheduleSlot.classList.add('filled');
+                        scheduleSlot.innerHTML = `
+                            <div class="subject-name">${randomSubject}</div>
+                            <div class="session-duration">${duration}</div>
+                        `;
+                        
+                        // Store schedule data
+                        if (!schedule[day]) schedule[day] = {};
+                        schedule[day][timeSlot] = {
+                            subject: randomSubject,
+                            duration: duration
+                        };
+                    }
+                    
+                    timetable.appendChild(scheduleSlot);
+                });
+            });
+            
+            // Add click event to schedule slots
+            document.querySelectorAll('.schedule-slot').forEach(slot => {
+                slot.addEventListener('click', () => {
+                    if (slot.classList.contains('filled')) {
+                        // Mark as complete/incomplete
+                        slot.classList.toggle('completed');
+                        
+                        const day = slot.dataset.day;
+                        const time = slot.dataset.time;
+                        
+                        if (slot.classList.contains('completed')) {
+                            // Add to completed sessions
+                            if (!completedSessions.includes(`${day}-${time}`)) {
+                                completedSessions.push(`${day}-${time}`);
+                            }
+                        } else {
+                            // Remove from completed sessions
+                            const sessionIndex = completedSessions.indexOf(`${day}-${time}`);
+                            if (sessionIndex > -1) {
+                                completedSessions.splice(sessionIndex, 1);
+                            }
+                        }
+                        
+                        // Update progress
+                        updateProgress();
+                    }
+                });
+            });
+        }
+
+        // Update progress display
+        function updateProgress() {
+            // Calculate statistics
+            const totalSessions = document.querySelectorAll('.schedule-slot.filled').length;
+            const completedCount = completedSessions.length;
+            const completionPercentage = totalSessions > 0 ? Math.round((completedCount / totalSessions) * 100) : 0;
+            
+            // Calculate total study hours
+            let totalStudyHours = 0;
+            Object.values(schedule).forEach(daySchedule => {
+                Object.values(daySchedule).forEach(session => {
+                    const hours = session.duration === '2 hours' ? 2 : 1;
+                    totalStudyHours += hours;
+                });
+            });
+            
+            // Calculate study days
+            const studyDaysCount = Object.keys(schedule).length;
+            
+            // Update UI
+            sessionsCount.textContent = totalSessions;
+            totalHours.textContent = totalStudyHours;
+            studyDays.textContent = studyDaysCount;
+            progressPercent.textContent = `${completionPercentage}%`;
+            progressFill.style.width = `${completionPercentage}%`;
+        }
+
+        // Mark a random session as complete (for demo purposes)
+        function markRandomSessionComplete() {
+            const filledSlots = document.querySelectorAll('.schedule-slot.filled:not(.completed)');
+            
+            if (filledSlots.length > 0) {
+                const randomSlot = filledSlots[Math.floor(Math.random() * filledSlots.length)];
+                randomSlot.classList.add('completed');
+                
+                const day = randomSlot.dataset.day;
+                const time = randomSlot.dataset.time;
+                
+                if (!completedSessions.includes(`${day}-${time}`)) {
+                    completedSessions.push(`${day}-${time}`);
+                }
+                
+                updateProgress();
+            }
+        }
+
+        // Save schedule to localStorage
+        function saveSchedule() {
+            const scheduleData = {
+                subjects: subjects,
+                studyHours: parseInt(studyHours.value),
+                schedule: schedule,
+                completedSessions: completedSessions
+            };
+            
+            localStorage.setItem('studySchedule', JSON.stringify(scheduleData));
+            
+            // Show confirmation
+            alert('Schedule saved successfully!');
+        }
+
+        // Load saved data from localStorage
+        function loadSavedData() {
+            const savedData = localStorage.getItem('studySchedule');
+            
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                subjects = data.subjects || [];
+                studyHours.value = data.studyHours || 3;
+                schedule = data.schedule || {};
+                completedSessions = data.completedSessions || [];
+                
+                renderSubjects();
+                
+                // Check selected days checkboxes
+                if (Object.keys(schedule).length > 0) {
+                    document.querySelectorAll('input[name="day"]').forEach(checkbox => {
+                        checkbox.checked = Object.keys(schedule).includes(checkbox.value);
+                    });
+                    
+                    // Generate timetable with saved data
+                    generateTimetable(Object.keys(schedule), data.studyHours);
+                    timetableContainer.classList.add('active');
+                }
+            }
+        }
+
+        // Reset the schedule
+        function resetSchedule() {
+            if (confirm('Are you sure you want to reset your schedule? This action cannot be undone.')) {
+                subjects = [];
+                schedule = {};
+                completedSessions = [];
+                
+                // Clear UI
+                subjectList.innerHTML = '';
+                timetable.innerHTML = '';
+                timetableContainer.classList.remove('active');
+                
+                // Reset form
+                studyHours.value = 3;
+                document.querySelectorAll('input[name="day"]').forEach(checkbox => {
+                    checkbox.checked = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].includes(checkbox.value);
+                });
+                
+                // Clear localStorage
+                localStorage.removeItem('studySchedule');
+                
+                // Update progress
+                updateProgress();
+            }
+        }
+
+        // Start rotating motivational quotes
+        function startQuoteRotation() {
+            let currentQuoteIndex = 0;
+            
+            // Change quote every 10 seconds
+            setInterval(() => {
+                currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+                const quote = quotes[currentQuoteIndex];
+                
+                motivationalQuote.textContent = `"${quote.text}"`;
+                quoteAuthor.textContent = `- ${quote.author}`;
+            }, 10000);
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

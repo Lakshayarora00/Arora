@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning Games - Vocabulary Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --text-lighter: #9ca3af;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .vocab-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .vocab-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .vocab-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .vocab-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .vocab-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .vocab-content {
+            padding: 30px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .score .stat-value {
+            color: var(--primary-color);
+        }
+
+        .streak .stat-value {
+            color: var(--secondary-color);
+        }
+
+        .accuracy .stat-value {
+            color: var(--accent-color);
+        }
+
+        .timer-container {
+            margin-bottom: 25px;
+        }
+
+        .timer-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color), var(--danger-color));
+            border-radius: 5px;
+            width: 100%;
+            transition: width 1s linear;
+        }
+
+        .word-container {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .word-container.active {
+            border-color: var(--primary-color);
+        }
+
+        .word-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .current-word {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .word-type {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 18px 20px;
+            background-color: var(--bg-white);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(79, 70, 229, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .option.correct {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .option.incorrect {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback-container {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feedback-container.positive {
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .feedback-container.negative {
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .feedback-container.neutral {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .feedback-message {
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0da271;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-light);
+            transform: translateY(-2px);
+        }
+
+        .results-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .modal-stat {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+        }
+
+        .modal-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .modal-stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .vocab-header h1 {
+                font-size: 2rem;
+            }
+            
+            .vocab-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .current-word {
+                font-size: 2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .modal-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .vocab-header {
+                padding: 20px;
+            }
+            
+            .vocab-content {
+                padding: 20px;
+            }
+            
+            .word-container {
+                padding: 20px;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="vocab-card">
+            <div class="vocab-header">
+                <h1>Interactive Learning Games</h1>
+                <h2>Vocabulary Builder</h2>
+                <p>Expand your academic vocabulary with this engaging word game.</p>
+            </div>
+            
+            <div class="vocab-content">
+                <!-- Stats Container -->
+                <div class="stats-container">
+                    <div class="stat-card score">
+                        <div class="stat-value" id="scoreValue">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-card streak">
+                        <div class="stat-value" id="streakValue">0</div>
+                        <div class="stat-label">Current Streak</div>
+                    </div>
+                    <div class="stat-card accuracy">
+                        <div class="stat-value" id="accuracyValue">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+                
+                <!-- Timer -->
+                <div class="timer-container">
+                    <div class="timer-label">
+                        <span>Time Remaining:</span>
+                        <span id="timerValue">30s</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+                
+                <!-- Word Display -->
+                <div class="word-container" id="wordContainer">
+                    <div class="word-label">Current Word</div>
+                    <div class="current-word" id="currentWord">Vocabulary</div>
+                    <div class="word-type" id="wordType">noun</div>
+                </div>
+                
+                <!-- Options -->
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be added dynamically -->
+                </div>
+                
+                <!-- Feedback -->
+                <div class="feedback-container neutral" id="feedbackContainer">
+                    <div class="feedback-title">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="feedbackTitle">Game Status</span>
+                    </div>
+                    <div class="feedback-message" id="feedbackMessage">
+                        Select the correct definition for the word above. You have 30 seconds per word!
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button id="resetBtn" class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Reset Game
+                    </button>
+                    <button id="nextBtn" class="btn btn-primary hidden">
+                        <i class="fas fa-arrow-right"></i> Next Word
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Modal -->
+    <div class="results-modal" id="resultsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalTitle">Game Complete!</h2>
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalScore">0</div>
+                    <div class="modal-stat-label">Final Score</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalAccuracy">0%</div>
+                    <div class="modal-stat-label">Accuracy</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalStreak">0</div>
+                    <div class="modal-stat-label">Best Streak</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalWords">0</div>
+                    <div class="modal-stat-label">Words Completed</div>
+                </div>
+            </div>
+            <div class="feedback-message" id="modalFeedback">
+                <!-- Feedback message will be added here -->
+            </div>
+            <div class="controls">
+                <button id="playAgainBtn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Play Again
+                </button>
+                <button id="closeResultsBtn" class="btn btn-outline">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Vocabulary words with definitions and distractors
+        const vocabularyWords = [
+            {
+                word: "Ephemeral",
+                type: "adjective",
+                definition: "Lasting for a very short time",
+                distractors: [
+                    "Eternal and everlasting",
+                    "Complex and difficult to understand",
+                    "Widely recognized and accepted"
+                ]
+            },
+            {
+                word: "Pragmatic",
+                type: "adjective",
+                definition: "Dealing with things sensibly and realistically",
+                distractors: [
+                    "Idealistic and theoretical",
+                    "Emotional and sentimental",
+                    "Mysterious and enigmatic"
+                ]
+            },
+            {
+                word: "Ubiquitous",
+                type: "adjective",
+                definition: "Present, appearing, or found everywhere",
+                distractors: [
+                    "Rare and hard to find",
+                    "Temporary and fleeting",
+                    "Ancient and outdated"
+                ]
+            },
+            {
+                word: "Meticulous",
+                type: "adjective",
+                definition: "Showing great attention to detail; very careful and precise",
+                distractors: [
+                    "Careless and sloppy",
+                    "Quick and efficient",
+                    "Random and unpredictable"
+                ]
+            },
+            {
+                word: "Ambiguous",
+                type: "adjective",
+                definition: "Open to more than one interpretation; not having one obvious meaning",
+                distractors: [
+                    "Clear and straightforward",
+                    "Complex but understandable",
+                    "Simple and basic"
+                ]
+            },
+            {
+                word: "Innovate",
+                type: "verb",
+                definition: "Make changes in something established by introducing new methods, ideas, or products",
+                distractors: [
+                    "Preserve traditional methods",
+                    "Destroy existing systems",
+                    "Copy from others"
+                ]
+            },
+            {
+                word: "Comprehensive",
+                type: "adjective",
+                definition: "Complete and including everything that is necessary",
+                distractors: [
+                    "Partial and incomplete",
+                    "Simple and basic",
+                    "Complex and confusing"
+                ]
+            },
+            {
+                word: "Diligent",
+                type: "adjective",
+                definition: "Having or showing care and conscientiousness in one's work or duties",
+                distractors: [
+                    "Lazy and negligent",
+                    "Creative and imaginative",
+                    "Spontaneous and unpredictable"
+                ]
+            },
+            {
+                word: "Eloquent",
+                type: "adjective",
+                definition: "Fluent or persuasive in speaking or writing",
+                distractors: [
+                    "Inarticulate and unclear",
+                    "Simple and direct",
+                    "Technical and specialized"
+                ]
+            },
+            {
+                word: "Resilient",
+                type: "adjective",
+                definition: "Able to withstand or recover quickly from difficult conditions",
+                distractors: [
+                    "Fragile and vulnerable",
+                    "Stubborn and inflexible",
+                    "Passive and accepting"
+                ]
+            },
+            {
+                word: "Analyze",
+                type: "verb",
+                definition: "Examine methodically and in detail the constitution or structure of something",
+                distractors: [
+                    "Ignore or overlook details",
+                    "Create something new",
+                    "Summarize briefly"
+                ]
+            },
+            {
+                word: "Hypothesis",
+                type: "noun",
+                definition: "A supposition or proposed explanation made on the basis of limited evidence as a starting point for further investigation",
+                distractors: [
+                    "A proven fact",
+                    "A random guess",
+                    "An established theory"
+                ]
+            }
+        ];
+
+        // Motivational messages for correct answers
+        const motivationalMessages = [
+            "Excellent! You're building a strong vocabulary!",
+            "Well done! Your word knowledge is impressive!",
+            "Perfect! You're mastering academic vocabulary!",
+            "Brilliant! Your vocabulary is expanding rapidly!",
+            "Outstanding! You're becoming a wordsmith!",
+            "Fantastic! Your language skills are sharp!",
+            "Superb! You're on your way to vocabulary mastery!",
+            "Impressive! Your word knowledge is growing!",
+            "Terrific! You're learning sophisticated vocabulary!",
+            "Awesome! Your vocabulary skills are exceptional!"
+        ];
+
+        // DOM Elements
+        const scoreValue = document.getElementById('scoreValue');
+        const streakValue = document.getElementById('streakValue');
+        const accuracyValue = document.getElementById('accuracyValue');
+        const timerValue = document.getElementById('timerValue');
+        const progressBar = document.getElementById('progressBar');
+        const wordContainer = document.getElementById('wordContainer');
+        const currentWord = document.getElementById('currentWord');
+        const wordType = document.getElementById('wordType');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedbackContainer = document.getElementById('feedbackContainer');
+        const feedbackTitle = document.getElementById('feedbackTitle');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const resetBtn = document.getElementById('resetBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const resultsModal = document.getElementById('resultsModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalScore = document.getElementById('modalScore');
+        const modalAccuracy = document.getElementById('modalAccuracy');
+        const modalStreak = document.getElementById('modalStreak');
+        const modalWords = document.getElementById('modalWords');
+        const modalFeedback = document.getElementById('modalFeedback');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        const closeResultsBtn = document.getElementById('closeResultsBtn');
+
+        // Game state variables
+        let currentWordIndex = 0;
+        let score = 0;
+        let currentStreak = 0;
+        let bestStreak = 0;
+        let correctAnswers = 0;
+        let totalAnswers = 0;
+        let timer;
+        let timeLeft = 30;
+        let gameActive = false;
+        let usedWords = [];
+
+        // Initialize the game
+        function initGame() {
+            // Reset game state
+            currentWordIndex = 0;
+            score = 0;
+            currentStreak = 0;
+            bestStreak = 0;
+            correctAnswers = 0;
+            totalAnswers = 0;
+            usedWords = [];
+            
+            // Load saved progress if available
+            loadProgress();
+            
+            // Update UI
+            updateStats();
+            
+            // Start the game
+            loadNextWord();
+            
+            // Update feedback
+            feedbackContainer.classList.remove('positive', 'negative');
+            feedbackContainer.classList.add('neutral');
+            feedbackTitle.innerHTML = '<i class="fas fa-info-circle"></i> Game Status';
+            feedbackMessage.textContent = 'Select the correct definition for the word above. You have 30 seconds per word!';
+            
+            // Hide next button initially
+            nextBtn.classList.add('hidden');
+        }
+
+        // Load next word
+        function loadNextWord() {
+            // Clear previous timer
+            clearInterval(timer);
+            
+            // Reset timer
+            timeLeft = 30;
+            timerValue.textContent = `${timeLeft}s`;
+            progressBar.style.width = '100%';
+            progressBar.style.background = 'linear-gradient(90deg, var(--secondary-color), var(--accent-color), var(--danger-color))';
+            
+            // Get a random word that hasn't been used yet
+            let availableWords = vocabularyWords.filter(word => !usedWords.includes(word.word));
+            
+            if (availableWords.length === 0) {
+                // All words have been used, reset
+                usedWords = [];
+                availableWords = vocabularyWords;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * availableWords.length);
+            const wordData = availableWords[randomIndex];
+            
+            // Mark word as used
+            usedWords.push(wordData.word);
+            
+            // Update UI
+            currentWord.textContent = wordData.word;
+            wordType.textContent = wordData.type;
+            wordContainer.classList.add('active');
+            
+            // Create options
+            createOptions(wordData);
+            
+            // Start timer
+            startTimer();
+            
+            // Set game as active
+            gameActive = true;
+            
+            // Hide next button
+            nextBtn.classList.add('hidden');
+        }
+
+        // Create options for the current word
+        function createOptions(wordData) {
+            optionsContainer.innerHTML = '';
+            
+            // Combine correct definition with distractors
+            const allOptions = [wordData.definition, ...wordData.distractors];
+            
+            // Shuffle options
+            const shuffledOptions = shuffleArray([...allOptions]);
+            
+            // Create option elements
+            shuffledOptions.forEach(option => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                
+                optionElement.addEventListener('click', () => {
+                    if (gameActive) {
+                        checkAnswer(option, wordData.definition);
+                    }
+                });
+                
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        // Check if the selected answer is correct
+        function checkAnswer(selectedOption, correctAnswer) {
+            // Disable further selections
+            gameActive = false;
+            clearInterval(timer);
+            
+            // Get all option elements
+            const options = document.querySelectorAll('.option');
+            
+            // Mark correct and incorrect answers
+            options.forEach(option => {
+                option.classList.add('disabled');
+                
+                if (option.textContent === correctAnswer) {
+                    option.classList.add('correct');
+                } else if (option.textContent === selectedOption && selectedOption !== correctAnswer) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            // Update stats
+            totalAnswers++;
+            
+            if (selectedOption === correctAnswer) {
+                // Correct answer
+                score += 10;
+                currentStreak++;
+                correctAnswers++;
+                
+                if (currentStreak > bestStreak) {
+                    bestStreak = currentStreak;
+                }
+                
+                // Update feedback
+                feedbackContainer.classList.remove('negative', 'neutral');
+                feedbackContainer.classList.add('positive');
+                feedbackTitle.innerHTML = '<i class="fas fa-check-circle"></i> Correct!';
+                
+                // Random motivational message
+                const randomMessage = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+                feedbackMessage.textContent = `${randomMessage} +10 points!`;
+                
+                // Add bonus for streaks
+                if (currentStreak >= 3) {
+                    const streakBonus = currentStreak * 5;
+                    score += streakBonus;
+                    feedbackMessage.textContent += ` +${streakBonus} streak bonus!`;
+                }
+                
+                // Create confetti for excellent performance
+                if (currentStreak >= 5) {
+                    createConfetti();
+                }
+            } else {
+                // Incorrect answer
+                currentStreak = 0;
+                
+                // Update feedback
+                feedbackContainer.classList.remove('positive', 'neutral');
+                feedbackContainer.classList.add('negative');
+                feedbackTitle.innerHTML = '<i class="fas fa-times-circle"></i> Incorrect';
+                feedbackMessage.textContent = `The correct definition is: "${correctAnswer}"`;
+            }
+            
+            // Update stats display
+            updateStats();
+            
+            // Show next button
+            nextBtn.classList.remove('hidden');
+            
+            // Save progress
+            saveProgress();
+        }
+
+        // Start the timer for the current word
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                timerValue.textContent = `${timeLeft}s`;
+                
+                // Update progress bar
+                const progressPercent = (timeLeft / 30) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                
+                // Change color as time runs out
+                if (timeLeft <= 10) {
+                    progressBar.style.background = 'var(--danger-color)';
+                } else if (timeLeft <= 20) {
+                    progressBar.style.background = 'var(--accent-color)';
+                }
+                
+                // Time's up
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timeUp();
+                }
+            }, 1000);
+        }
+
+        // Handle time running out
+        function timeUp() {
+            if (!gameActive) return;
+            
+            gameActive = false;
+            
+            // Find the correct answer
+            const currentWordData = vocabularyWords.find(word => word.word === currentWord.textContent);
+            if (!currentWordData) return;
+            
+            // Mark all options
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.add('disabled');
+                
+                if (option.textContent === currentWordData.definition) {
+                    option.classList.add('correct');
+                }
+            });
+            
+            // Update feedback
+            feedbackContainer.classList.remove('positive', 'neutral');
+            feedbackContainer.classList.add('negative');
+            feedbackTitle.innerHTML = '<i class="fas fa-clock"></i> Time\'s Up!';
+            feedbackMessage.textContent = `The correct definition is: "${currentWordData.definition}"`;
+            
+            // Update stats
+            totalAnswers++;
+            currentStreak = 0;
+            updateStats();
+            
+            // Show next button
+            nextBtn.classList.remove('hidden');
+            
+            // Save progress
+            saveProgress();
+        }
+
+        // Update statistics display
+        function updateStats() {
+            scoreValue.textContent = score;
+            streakValue.textContent = currentStreak;
+            
+            const accuracy = totalAnswers > 0 ? Math.round((correctAnswers / totalAnswers) * 100) : 0;
+            accuracyValue.textContent = `${accuracy}%`;
+        }
+
+        // Show results when game is complete
+        function showResults() {
+            const accuracy = totalAnswers > 0 ? Math.round((correctAnswers / totalAnswers) * 100) : 0;
+            
+            // Update modal content
+            modalScore.textContent = score;
+            modalAccuracy.textContent = `${accuracy}%`;
+            modalStreak.textContent = bestStreak;
+            modalWords.textContent = totalAnswers;
+            
+            // Set feedback based on performance
+            if (accuracy >= 90) {
+                modalTitle.textContent = 'Vocabulary Master!';
+                modalTitle.style.color = 'var(--secondary-color)';
+                modalFeedback.textContent = 'Outstanding performance! You have an exceptional vocabulary. Keep challenging yourself with more advanced words!';
+                createConfetti();
+            } else if (accuracy >= 70) {
+                modalTitle.textContent = 'Great Job!';
+                modalTitle.style.color = 'var(--accent-color)';
+                modalFeedback.textContent = 'You have a strong vocabulary foundation. With continued practice, you\'ll master even more challenging words!';
+            } else {
+                modalTitle.textContent = 'Good Effort!';
+                modalTitle.style.color = 'var(--primary-color)';
+                modalFeedback.textContent = 'You\'re building your vocabulary skills. Regular practice will help you improve your word knowledge significantly!';
+            }
+            
+            // Show modal
+            resultsModal.style.display = 'flex';
+            
+            // Clear saved progress
+            localStorage.removeItem('vocabGameProgress');
+        }
+
+        // Create confetti animation
+        function createConfetti() {
+            const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const left = Math.random() * 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5;
+                const delay = Math.random() * 2;
+                const duration = Math.random() * 3 + 2;
+                
+                confetti.style.left = `${left}%`;
+                confetti.style.backgroundColor = color;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.animation = `confetti-fall ${duration}s ease-in ${delay}s forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, (delay + duration) * 1000);
+            }
+        }
+
+        // Save game progress to localStorage
+        function saveProgress() {
+            const progress = {
+                score: score,
+                currentStreak: currentStreak,
+                bestStreak: bestStreak,
+                correctAnswers: correctAnswers,
+                totalAnswers: totalAnswers,
+                usedWords: usedWords
+            };
+            
+            localStorage.setItem('vocabGameProgress', JSON.stringify(progress));
+        }
+
+        // Load game progress from localStorage
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('vocabGameProgress');
+            
+            if (savedProgress) {
+                const progress = JSON.parse(savedProgress);
+                score = progress.score;
+                currentStreak = progress.currentStreak;
+                bestStreak = progress.bestStreak;
+                correctAnswers = progress.correctAnswers;
+                totalAnswers = progress.totalAnswers;
+                usedWords = progress.usedWords;
+                
+                // Update feedback to show continued game
+                feedbackContainer.classList.remove('positive', 'negative');
+                feedbackContainer.classList.add('neutral');
+                feedbackTitle.innerHTML = '<i class="fas fa-sync-alt"></i> Game Continued';
+                feedbackMessage.textContent = 'Welcome back! Your progress has been loaded. Continue building your vocabulary!';
+            }
+        }
+
+        // Utility function to shuffle array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Event Listeners
+        resetBtn.addEventListener('click', initGame);
+        nextBtn.addEventListener('click', loadNextWord);
+        playAgainBtn.addEventListener('click', () => {
+            resultsModal.style.display = 'none';
+            initGame();
+        });
+        closeResultsBtn.addEventListener('click', () => {
+            resultsModal.style.display = 'none';
+        });
+        closeModal.addEventListener('click', () => {
+            resultsModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        resultsModal.addEventListener('click', (e) => {
+            if (e.target === resultsModal) {
+                resultsModal.style.display = 'none';
+            }
+        });
+
+        // Check if all words have been used and show results
+        function checkGameCompletion() {
+            if (usedWords.length >= vocabularyWords.length) {
+                showResults();
+            } else {
+                loadNextWord();
+            }
+        }
+
+        // Modify next button to check for game completion
+        nextBtn.addEventListener('click', () => {
+            if (usedWords.length >= vocabularyWords.length) {
+                showResults();
+            } else {
+                loadNextWord();
+            }
+        });
+
+        // Initialize the game when page loads
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>

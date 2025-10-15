@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning Games - Time Management Puzzle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --text-lighter: #9ca3af;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .puzzle-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .puzzle-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .puzzle-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .puzzle-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .puzzle-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .puzzle-content {
+            padding: 30px;
+        }
+
+        .settings-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        select {
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-white);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .balance-meter {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .meter-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .meter-container {
+            width: 200px;
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--danger-color), var(--accent-color), var(--secondary-color));
+            border-radius: 5px;
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tasks-container {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+        }
+
+        .tasks-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .tasks-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: var(--shadow);
+            cursor: grab;
+            transition: var(--transition);
+            border-left: 4px solid;
+            user-select: none;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .task-card.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .task-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .task-duration {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .task-description {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .timeline-container {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .time-slot {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            min-height: 60px;
+        }
+
+        .time-slot:hover {
+            background-color: rgba(79, 70, 229, 0.05);
+        }
+
+        .time-slot.active {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px dashed var(--secondary-color);
+        }
+
+        .time-label {
+            width: 80px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .slot-content {
+            flex: 1;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .empty-slot {
+            color: var(--text-lighter);
+            font-style: italic;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .productivity .stat-value {
+            color: var(--primary-color);
+        }
+
+        .health .stat-value {
+            color: var(--secondary-color);
+        }
+
+        .leisure .stat-value {
+            color: var(--accent-color);
+        }
+
+        .balance .stat-value {
+            color: #8b5cf6;
+        }
+
+        .feedback-container {
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .feedback-container.positive {
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .feedback-container.warning {
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .feedback-container.negative {
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feedback-message {
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0da271;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-light);
+            transform: translateY(-2px);
+        }
+
+        .results-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .modal-stat {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+        }
+
+        .modal-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .modal-stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .puzzle-header h1 {
+                font-size: 2rem;
+            }
+            
+            .puzzle-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .settings-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .difficulty-selector, .balance-meter {
+                justify-content: space-between;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .modal-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .puzzle-header {
+                padding: 20px;
+            }
+            
+            .puzzle-content {
+                padding: 20px;
+            }
+            
+            .task-card {
+                padding: 12px;
+            }
+            
+            .time-slot {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="puzzle-card">
+            <div class="puzzle-header">
+                <h1>Interactive Learning Games</h1>
+                <h2>Time Management Puzzle</h2>
+                <p>Arrange your daily schedule to maximize productivity and balance.</p>
+            </div>
+            
+            <div class="puzzle-content">
+                <!-- Settings Panel -->
+                <div class="settings-panel">
+                    <div class="difficulty-selector">
+                        <label for="difficultySelect">Difficulty:</label>
+                        <select id="difficultySelect">
+                            <option value="easy">Easy (6 AM - 10 PM)</option>
+                            <option value="medium" selected>Medium (6 AM - 12 AM)</option>
+                            <option value="hard">Hard (6 AM - 2 AM)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="balance-meter">
+                        <span class="meter-label">Balance:</span>
+                        <div class="meter-container">
+                            <div class="meter-fill" id="balanceMeter"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Area -->
+                <div class="game-area">
+                    <!-- Tasks Container -->
+                    <div class="tasks-container">
+                        <h3 class="tasks-title">Available Tasks</h3>
+                        <div class="tasks-grid" id="tasksGrid">
+                            <!-- Tasks will be added dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline Container -->
+                    <div class="timeline-container">
+                        <h3 class="timeline-title">Daily Schedule</h3>
+                        <div class="timeline" id="timeline">
+                            <!-- Time slots will be added dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Container -->
+                <div class="stats-container">
+                    <div class="stat-card productivity">
+                        <div class="stat-value" id="productivityHours">0h</div>
+                        <div class="stat-label">Productivity</div>
+                    </div>
+                    <div class="stat-card health">
+                        <div class="stat-value" id="healthHours">0h</div>
+                        <div class="stat-label">Health & Wellness</div>
+                    </div>
+                    <div class="stat-card leisure">
+                        <div class="stat-value" id="leisureHours">0h</div>
+                        <div class="stat-label">Leisure Time</div>
+                    </div>
+                    <div class="stat-card balance">
+                        <div class="stat-value" id="balanceScore">0%</div>
+                        <div class="stat-label">Balance Score</div>
+                    </div>
+                </div>
+                
+                <!-- Feedback Container -->
+                <div class="feedback-container" id="feedbackContainer">
+                    <div class="feedback-title">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="feedbackTitle">Schedule Status</span>
+                    </div>
+                    <div class="feedback-message" id="feedbackMessage">
+                        Drag and drop tasks from the left to schedule your day. Try to create a balanced schedule!
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button id="resetBtn" class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Reset Schedule
+                    </button>
+                    <button id="checkBtn" class="btn btn-primary">
+                        <i class="fas fa-check-circle"></i> Check Balance
+                    </button>
+                    <button id="tipsBtn" class="btn btn-secondary">
+                        <i class="fas fa-lightbulb"></i> Time Management Tips
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Modal -->
+    <div class="results-modal" id="resultsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalTitle">Schedule Complete!</h2>
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalProductivity">0h</div>
+                    <div class="modal-stat-label">Productivity</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalHealth">0h</div>
+                    <div class="modal-stat-label">Health & Wellness</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalLeisure">0h</div>
+                    <div class="modal-stat-label">Leisure Time</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalBalance">0%</div>
+                    <div class="modal-stat-label">Balance Score</div>
+                </div>
+            </div>
+            <div class="feedback-message" id="modalFeedback">
+                <!-- Feedback message will be added here -->
+            </div>
+            <div class="controls">
+                <button id="tryAgainBtn" class="btn btn-primary">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+                <button id="closeResultsBtn" class="btn btn-outline">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Task definitions with categories, durations, and colors
+        const tasks = [
+            {
+                id: 'study',
+                name: 'Study',
+                category: 'productivity',
+                duration: 2,
+                icon: 'fa-book',
+                color: '#4f46e5',
+                description: 'Academic work and learning'
+            },
+            {
+                id: 'work',
+                name: 'Part-Time Work',
+                category: 'productivity',
+                duration: 4,
+                icon: 'fa-briefcase',
+                color: '#3730a3',
+                description: 'Job or freelance work'
+            },
+            {
+                id: 'exercise',
+                name: 'Exercise',
+                category: 'health',
+                duration: 1,
+                icon: 'fa-running',
+                color: '#10b981',
+                description: 'Physical activity and fitness'
+            },
+            {
+                id: 'meals',
+                name: 'Meals',
+                category: 'health',
+                duration: 1,
+                icon: 'fa-utensils',
+                color: '#059669',
+                description: 'Eating and food preparation'
+            },
+            {
+                id: 'sleep',
+                name: 'Sleep',
+                category: 'health',
+                duration: 8,
+                icon: 'fa-bed',
+                color: '#047857',
+                description: 'Rest and recovery'
+            },
+            {
+                id: 'relaxation',
+                name: 'Relaxation',
+                category: 'leisure',
+                duration: 1,
+                icon: 'fa-couch',
+                color: '#f59e0b',
+                description: 'Downtime and personal care'
+            },
+            {
+                id: 'social',
+                name: 'Social Time',
+                category: 'leisure',
+                duration: 2,
+                icon: 'fa-users',
+                color: '#d97706',
+                description: 'Time with friends and family'
+            },
+            {
+                id: 'hobbies',
+                name: 'Hobbies',
+                category: 'leisure',
+                duration: 1,
+                icon: 'fa-paint-brush',
+                color: '#b45309',
+                description: 'Creative and personal interests'
+            }
+        ];
+
+        // Time slots configuration
+        const timeSlotsConfig = {
+            easy: {
+                start: 6, // 6 AM
+                end: 22,  // 10 PM
+                slotDuration: 1
+            },
+            medium: {
+                start: 6,  // 6 AM
+                end: 24,   // 12 AM
+                slotDuration: 1
+            },
+            hard: {
+                start: 6,  // 6 AM
+                end: 26,   // 2 AM
+                slotDuration: 1
+            }
+        };
+
+        // DOM Elements
+        const difficultySelect = document.getElementById('difficultySelect');
+        const balanceMeter = document.getElementById('balanceMeter');
+        const tasksGrid = document.getElementById('tasksGrid');
+        const timeline = document.getElementById('timeline');
+        const productivityHours = document.getElementById('productivityHours');
+        const healthHours = document.getElementById('healthHours');
+        const leisureHours = document.getElementById('leisureHours');
+        const balanceScore = document.getElementById('balanceScore');
+        const feedbackContainer = document.getElementById('feedbackContainer');
+        const feedbackTitle = document.getElementById('feedbackTitle');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const resetBtn = document.getElementById('resetBtn');
+        const checkBtn = document.getElementById('checkBtn');
+        const tipsBtn = document.getElementById('tipsBtn');
+        const resultsModal = document.getElementById('resultsModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalProductivity = document.getElementById('modalProductivity');
+        const modalHealth = document.getElementById('modalHealth');
+        const modalLeisure = document.getElementById('modalLeisure');
+        const modalBalance = document.getElementById('modalBalance');
+        const modalFeedback = document.getElementById('modalFeedback');
+        const tryAgainBtn = document.getElementById('tryAgainBtn');
+        const closeResultsBtn = document.getElementById('closeResultsBtn');
+
+        // Game state variables
+        let timeSlots = [];
+        let availableTasks = [];
+        let scheduledTasks = [];
+        let currentDifficulty = 'medium';
+
+        // Initialize the puzzle
+        function initPuzzle() {
+            // Reset game state
+            currentDifficulty = difficultySelect.value;
+            availableTasks = JSON.parse(JSON.stringify(tasks));
+            scheduledTasks = [];
+            
+            // Create time slots based on difficulty
+            createTimeSlots();
+            
+            // Render UI
+            renderTasks();
+            renderTimeline();
+            updateStats();
+            updateFeedback();
+            
+            // Reset balance meter
+            balanceMeter.style.width = '50%';
+        }
+
+        // Create time slots based on current difficulty
+        function createTimeSlots() {
+            timeSlots = [];
+            const config = timeSlotsConfig[currentDifficulty];
+            
+            for (let hour = config.start; hour < config.end; hour += config.slotDuration) {
+                const displayHour = hour <= 12 ? hour : hour - 12;
+                const period = hour < 12 ? 'AM' : 'PM';
+                
+                timeSlots.push({
+                    id: `slot-${hour}`,
+                    hour: hour,
+                    displayTime: `${displayHour}:00 ${period}`,
+                    task: null,
+                    duration: config.slotDuration
+                });
+            }
+        }
+
+        // Render available tasks
+        function renderTasks() {
+            tasksGrid.innerHTML = '';
+            
+            availableTasks.forEach(task => {
+                const taskCard = document.createElement('div');
+                taskCard.className = 'task-card';
+                taskCard.draggable = true;
+                taskCard.dataset.taskId = task.id;
+                taskCard.style.borderLeftColor = task.color;
+                
+                taskCard.innerHTML = `
+                    <div class="task-header">
+                        <div class="task-icon" style="background-color: ${task.color};">
+                            <i class="fas ${task.icon}"></i>
+                        </div>
+                        <div class="task-title">${task.name}</div>
+                    </div>
+                    <div class="task-duration">Duration: ${task.duration} hour${task.duration > 1 ? 's' : ''}</div>
+                    <div class="task-description">${task.description}</div>
+                `;
+                
+                // Add drag event listeners
+                taskCard.addEventListener('dragstart', handleDragStart);
+                taskCard.addEventListener('dragend', handleDragEnd);
+                
+                tasksGrid.appendChild(taskCard);
+            });
+        }
+
+        // Render timeline with time slots
+        function renderTimeline() {
+            timeline.innerHTML = '';
+            
+            timeSlots.forEach(slot => {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.dataset.slotId = slot.id;
+                
+                timeSlot.innerHTML = `
+                    <div class="time-label">${slot.displayTime}</div>
+                    <div class="slot-content">
+                        ${slot.task ? createTaskMiniCard(slot.task) : '<div class="empty-slot">Drag task here</div>'}
+                    </div>
+                `;
+                
+                // Add drop event listeners
+                timeSlot.addEventListener('dragover', handleDragOver);
+                timeSlot.addEventListener('drop', handleDrop);
+                
+                timeline.appendChild(timeSlot);
+            });
+        }
+
+        // Create a mini task card for the timeline
+        function createTaskMiniCard(task) {
+            return `
+                <div class="task-card" style="border-left-color: ${task.color}; padding: 8px; margin: 0;">
+                    <div class="task-header" style="margin-bottom: 0;">
+                        <div class="task-icon" style="background-color: ${task.color}; width: 20px; height: 20px; font-size: 0.7rem;">
+                            <i class="fas ${task.icon}"></i>
+                        </div>
+                        <div class="task-title" style="font-size: 0.9rem;">${task.name}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Drag and drop event handlers
+        function handleDragStart(e) {
+            e.dataTransfer.setData('text/plain', e.target.dataset.taskId);
+            e.target.classList.add('dragging');
+            
+            // Add active class to all empty time slots
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                if (!slot.querySelector('.task-card')) {
+                    slot.classList.add('active');
+                }
+            });
+        }
+
+        function handleDragEnd(e) {
+            e.target.classList.remove('dragging');
+            
+            // Remove active class from time slots
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('active');
+            });
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            
+            const taskId = e.dataTransfer.getData('text/plain');
+            const slotId = e.currentTarget.dataset.slotId;
+            
+            // Find the task and slot
+            const task = availableTasks.find(t => t.id === taskId);
+            const slot = timeSlots.find(s => s.id === slotId);
+            
+            if (task && slot && !slot.task) {
+                // Check if there are enough consecutive slots for this task
+                const slotIndex = timeSlots.indexOf(slot);
+                const requiredSlots = task.duration;
+                let consecutiveSlotsAvailable = true;
+                
+                for (let i = 0; i < requiredSlots; i++) {
+                    if (!timeSlots[slotIndex + i] || timeSlots[slotIndex + i].task) {
+                        consecutiveSlotsAvailable = false;
+                        break;
+                    }
+                }
+                
+                if (consecutiveSlotsAvailable) {
+                    // Schedule the task across multiple slots
+                    for (let i = 0; i < requiredSlots; i++) {
+                        timeSlots[slotIndex + i].task = {
+                            ...task,
+                            startSlot: slotIndex,
+                            slotCount: requiredSlots
+                        };
+                    }
+                    
+                    // Remove task from available tasks
+                    availableTasks = availableTasks.filter(t => t.id !== taskId);
+                    
+                    // Add to scheduled tasks
+                    scheduledTasks.push({
+                        ...task,
+                        startTime: slot.displayTime,
+                        slotIndex: slotIndex
+                    });
+                    
+                    // Update UI
+                    renderTasks();
+                    renderTimeline();
+                    updateStats();
+                    updateFeedback();
+                    
+                    // Check if all tasks are scheduled
+                    if (availableTasks.length === 0) {
+                        showResults();
+                    }
+                } else {
+                    // Show error feedback
+                    feedbackContainer.classList.remove('positive', 'warning');
+                    feedbackContainer.classList.add('negative');
+                    feedbackTitle.textContent = 'Not Enough Time';
+                    feedbackMessage.textContent = `There aren't ${task.duration} consecutive hours available starting at ${slot.displayTime}. Try a different time slot.`;
+                }
+            }
+        }
+
+        // Update statistics and balance meter
+        function updateStats() {
+            // Calculate hours by category
+            const productivity = scheduledTasks
+                .filter(task => task.category === 'productivity')
+                .reduce((sum, task) => sum + task.duration, 0);
+                
+            const health = scheduledTasks
+                .filter(task => task.category === 'health')
+                .reduce((sum, task) => sum + task.duration, 0);
+                
+            const leisure = scheduledTasks
+                .filter(task => task.category === 'leisure')
+                .reduce((sum, task) => sum + task.duration, 0);
+            
+            // Calculate balance score (0-100%)
+            // Ideal distribution: Productivity 40%, Health 40%, Leisure 20%
+            const totalHours = productivity + health + leisure;
+            let balance = 100;
+            
+            if (totalHours > 0) {
+                const productivityRatio = Math.abs((productivity / totalHours) - 0.4);
+                const healthRatio = Math.abs((health / totalHours) - 0.4);
+                const leisureRatio = Math.abs((leisure / totalHours) - 0.2);
+                
+                // Lower deviation = higher score
+                const totalDeviation = productivityRatio + healthRatio + leisureRatio;
+                balance = Math.max(0, 100 - (totalDeviation * 100));
+            }
+            
+            // Update UI
+            productivityHours.textContent = `${productivity}h`;
+            healthHours.textContent = `${health}h`;
+            leisureHours.textContent = `${leisure}h`;
+            balanceScore.textContent = `${Math.round(balance)}%`;
+            
+            // Update balance meter
+            balanceMeter.style.width = `${balance}%`;
+        }
+
+        // Update feedback based on current schedule
+        function updateFeedback() {
+            const productivity = scheduledTasks
+                .filter(task => task.category === 'productivity')
+                .reduce((sum, task) => sum + task.duration, 0);
+                
+            const health = scheduledTasks
+                .filter(task => task.category === 'health')
+                .reduce((sum, task) => sum + task.duration, 0);
+                
+            const leisure = scheduledTasks
+                .filter(task => task.category === 'leisure')
+                .reduce((sum, task) => sum + task.duration, 0);
+            
+            const totalHours = productivity + health + leisure;
+            
+            if (totalHours === 0) {
+                feedbackContainer.classList.remove('positive', 'negative');
+                feedbackContainer.classList.add('warning');
+                feedbackTitle.textContent = 'Schedule Status';
+                feedbackMessage.textContent = 'Drag and drop tasks from the left to schedule your day. Try to create a balanced schedule!';
+            } else if (productivity > health + leisure) {
+                feedbackContainer.classList.remove('positive', 'warning');
+                feedbackContainer.classList.add('negative');
+                feedbackTitle.textContent = 'Risk of Burnout';
+                feedbackMessage.textContent = 'You have too much productivity time scheduled. Make sure to include enough health and leisure activities for balance.';
+            } else if (leisure > productivity + health) {
+                feedbackContainer.classList.remove('positive', 'warning');
+                feedbackContainer.classList.add('negative');
+                feedbackTitle.textContent = 'Low Productivity';
+                feedbackMessage.textContent = 'You have a lot of leisure time scheduled. Consider adding more productive activities to achieve your goals.';
+            } else if (health < 8) {
+                feedbackContainer.classList.remove('positive', 'negative');
+                feedbackContainer.classList.add('warning');
+                feedbackTitle.textContent = 'Health Concern';
+                feedbackMessage.textContent = 'You might not be scheduling enough time for health activities like sleep, exercise, and meals.';
+            } else {
+                feedbackContainer.classList.remove('negative', 'warning');
+                feedbackContainer.classList.add('positive');
+                feedbackTitle.textContent = 'Good Balance';
+                feedbackMessage.textContent = 'Your schedule shows a good balance between productivity, health, and leisure activities.';
+            }
+        }
+
+        // Show results modal
+        function showResults() {
+            const productivity = scheduledTasks
+                .filter(task => task.category === 'productivity')
+                .reduce((sum, task) => sum + task.duration, 0);
+                
+            const health = scheduledTasks
+                .filter(task => task.category === 'health')
+                .reduce((sum, task) => sum + task.duration, 0);
+                
+            const leisure = scheduledTasks
+                .filter(task => task.category === 'leisure')
+                .reduce((sum, task) => sum + task.duration, 0);
+            
+            const totalHours = productivity + health + leisure;
+            const balance = parseInt(balanceScore.textContent);
+            
+            // Update modal content
+            modalProductivity.textContent = `${productivity}h`;
+            modalHealth.textContent = `${health}h`;
+            modalLeisure.textContent = `${leisure}h`;
+            modalBalance.textContent = `${balance}%`;
+            
+            // Set modal title and feedback based on balance score
+            if (balance >= 80) {
+                modalTitle.textContent = 'Excellent Balance!';
+                modalTitle.style.color = 'var(--secondary-color)';
+                modalFeedback.textContent = 'You created a well-balanced schedule with good distribution between productivity, health, and leisure activities. This is a sustainable approach to time management!';
+                createConfetti();
+            } else if (balance >= 60) {
+                modalTitle.textContent = 'Good Schedule';
+                modalTitle.style.color = 'var(--accent-color)';
+                modalFeedback.textContent = 'You have a reasonably balanced schedule. With a few adjustments, you could achieve even better balance between your activities.';
+            } else {
+                modalTitle.textContent = 'Needs Improvement';
+                modalTitle.style.color = 'var(--danger-color)';
+                modalFeedback.textContent = 'Your schedule could use more balance. Try to distribute your time more evenly between productivity, health, and leisure activities.';
+            }
+            
+            // Show modal
+            resultsModal.style.display = 'flex';
+        }
+
+        // Create confetti animation for excellent balance
+        function createConfetti() {
+            const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // Random properties
+                const left = Math.random() * 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5;
+                const delay = Math.random() * 2;
+                const duration = Math.random() * 3 + 2;
+                
+                confetti.style.left = `${left}%`;
+                confetti.style.backgroundColor = color;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.animation = `confetti-fall ${duration}s ease-in ${delay}s forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, (delay + duration) * 1000);
+            }
+        }
+
+        // Show time management tips
+        function showTips() {
+            const tips = [
+                "Prioritize sleep - aim for 7-9 hours per night for optimal health and productivity",
+                "Schedule your most important tasks during your peak energy hours",
+                "Include breaks between focused work sessions to maintain concentration",
+                "Balance screen time with physical activity and outdoor time",
+                "Don't overschedule - leave buffer time for unexpected events",
+                "Schedule regular meals and avoid eating while working",
+                "Include social connections in your weekly schedule for mental health",
+                "Review and adjust your schedule weekly based on what works best for you"
+            ];
+            
+            // Create a simple alert with tips (in a real app, this would be a modal)
+            alert("Time Management Tips:\n\n" + tips.join("\n• "));
+        }
+
+        // Event Listeners
+        difficultySelect.addEventListener('change', initPuzzle);
+        resetBtn.addEventListener('click', initPuzzle);
+        checkBtn.addEventListener('click', showResults);
+        tipsBtn.addEventListener('click', showTips);
+        closeModal.addEventListener('click', () => {
+            resultsModal.style.display = 'none';
+        });
+        tryAgainBtn.addEventListener('click', () => {
+            resultsModal.style.display = 'none';
+            initPuzzle();
+        });
+        closeResultsBtn.addEventListener('click', () => {
+            resultsModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        resultsModal.addEventListener('click', (e) => {
+            if (e.target === resultsModal) {
+                resultsModal.style.display = 'none';
+            }
+        });
+
+        // Initialize the puzzle when page loads
+        document.addEventListener('DOMContentLoaded', initPuzzle);
+    </script>
+</body>
+</html>
